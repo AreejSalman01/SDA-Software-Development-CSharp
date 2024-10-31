@@ -1,1 +1,13 @@
 /* product styling here */
+.product {
+    text-align: center;
+    /* width: 400px;
+    height: 450px; */
+    padding: 10px;
+}
+
+.product img {
+    width: 300px;
+    height: 400px;
+    margin-bottom: 10px;
+}

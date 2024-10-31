@@ -1,7 +1,46 @@
-import React from 'react'
+import React from "react";
+import CircularProgress from "@mui/material/CircularProgress";
 
-export default function Products() {
+import ProductsPagination from "./ProductsPagination";
+import OneProduct from "./OneProduct";
+import "./Products.css";
+
+export default function Products({
+  loading,
+  error,
+  productList,
+  productsCount,
+  page,
+  handleChange,
+  limit,
+}) {
+  
+    if (loading) {
+      return (
+        <div className="load">
+          <CircularProgress disableShrink />
+        </div>
+      );
+    }
+
+    if (error) {
+      return <div>{error.message}</div>;
+    }
+
   return (
-    <div>Products</div>
-  )
+    <div>
+      <div className="products">
+        {productList.map((p) => {
+          return <OneProduct key={p.productId} product={p} />;
+        })}
+      </div>
+
+      <ProductsPagination
+        productsCount={productsCount}
+        page={page}
+        handleChange={handleChange}
+        limit={limit}
+      />
+    </div>
+  );
 }

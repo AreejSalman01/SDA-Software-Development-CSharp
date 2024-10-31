@@ -1,1 +1,12 @@
 /* styling for NavBar here */
+.nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    background-color: #C1CFA1;
+}
+.logo {
+    width: 100px;
+    height: 100px;
+}
