@@ -197,6 +197,7 @@ export default function Register() {
     <div className="form-container">
       <h1>Create an account</h1>
       <TextField
+        sx={{ m: 1, width: "440px" }}
         variant="outlined"
         id="FirstName"
         label="First Name"
@@ -208,10 +209,15 @@ export default function Register() {
         // helperText="Incorrect entry."
       />
 
-      <TextField label="Last Name" onChange={handleLastNameChange} />
+      <TextField
+        sx={{ m: 1, width: "440px" }}
+        label="Last Name"
+        onChange={handleLastNameChange}
+      />
 
       <TextField
         id="Email"
+        sx={{ m: 1, width: "440px" }}
         label="Email"
         onChange={handleEmailChange}
         required
@@ -219,7 +225,10 @@ export default function Register() {
         helperText={emailError}
       />
       {/* <Input placeholder="Address" /> */}
-      <FormControl sx={{ m: 1, minWidth: 120 }} required>
+      <FormControl
+        sx={{ m: 1, width: "440px" }}
+        required
+      >
         <InputLabel id="demo-simple-select-helper-label">Address</InputLabel>
         <Select
           labelId="demo-simple-select-helper-label"
@@ -247,7 +256,7 @@ export default function Register() {
       /> */}
 
       <FormControl
-        sx={{ m: 1, width: "25ch" }}
+        sx={{ m: 1, width: "440px" }}
         variant="outlined"
         required
         error={isPasswordError}
@@ -286,7 +295,7 @@ export default function Register() {
         type="password"
       /> */}
 
-      <FormControl sx={{ m: 1, width: "25ch" }} variant="outlined" required>
+      <FormControl sx={{ m: 1 }} variant="outlined" required>
         <InputLabel htmlFor="outlined-adornment-password">
           Confirm Password
         </InputLabel>

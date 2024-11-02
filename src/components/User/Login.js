@@ -71,8 +71,13 @@ export default function Login() {
   return (
     <div className="form-container">
       <h1>Welcome Back</h1>
-      <TextField id="Email" label="Email" onChange={handleChange} />
-      <FormControl sx={{ m: 1, width: "25ch" }} variant="outlined">
+      <TextField
+        id="Email"
+        label="Email"
+        onChange={handleChange}
+        sx={{ m: 1, width: "440px" }}
+      />
+      <FormControl sx={{ m: 1, width: "440px" }} variant="outlined">
         <InputLabel htmlFor="outlined-adornment-password">Password</InputLabel>
         <OutlinedInput
           fullWidth
