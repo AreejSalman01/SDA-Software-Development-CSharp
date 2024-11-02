@@ -9,6 +9,9 @@ import ProductDetailPage from "./pages/ProductDetailPage";
 import WishlistPage from "./pages/WishistPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import HomePage from "./pages/HomePage";
+import RegisterPage from "./pages/RegisterPage";
+import LoginPage from "./pages/LoginPage";
+import AccountCreatedPage from "./pages/AccountCreatedPage";
 
 function App() {
   const [productResponse, setProductRespons] = useState({
@@ -97,6 +100,18 @@ function App() {
         {
           path: "/wishList",
           element: <WishlistPage />,
+        },
+        {
+          path: "/register",
+          element: <RegisterPage />,
+        },
+        {
+          path: "/login",
+          element: <LoginPage />,
+        },
+        {
+          path: "/accountcreated",
+          element: <AccountCreatedPage/>
         },
         {
           path: "*",

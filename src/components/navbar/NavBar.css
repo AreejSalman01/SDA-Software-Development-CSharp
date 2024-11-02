@@ -4,9 +4,14 @@
     justify-content: space-around;
     align-items: center;
     width: 100%;
+    height: 80px;
     background-color: #C1CFA1;
+    /* C1CFA1 */
+    overflow: hidden;
 }
+
 .logo {
-    width: 100px;
-    height: 100px;
+    width: 150px;
+    height: 150px;
+    overflow: hidden;
 }
