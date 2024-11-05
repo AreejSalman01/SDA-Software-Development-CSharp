@@ -9,7 +9,7 @@ export default function ProductPage({
   productList,
   productsCount,
   page,
-  handleChange,
+  handlePageChange,
   limit,
   setSearchTerm,
   setMinPrice,
@@ -25,7 +25,7 @@ export default function ProductPage({
         productList={productList}
         productsCount={productsCount}
         page={page}
-        handleChange={handleChange}
+        handlePageChange={handlePageChange}
         limit={limit}
       />
     </div>

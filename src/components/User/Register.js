@@ -63,18 +63,18 @@ export default function Register() {
     setEmailError("");
   }
 
-   function handlePasswordChange(event) {
-     if (event.target.value === "")
-       setUserInformation({ ...userInformation, Password: null });
-     //when user remove the text it should be null
-     else
-       setUserInformation({
-         ...userInformation,
-         Password: event.target.value,
-       });
-     setIsPasswordError(false);
-     setPasswordError("");
-   }
+  function handlePasswordChange(event) {
+    if (event.target.value === "")
+      setUserInformation({ ...userInformation, Password: null });
+    //when user remove the text it should be null
+    else
+      setUserInformation({
+        ...userInformation,
+        Password: event.target.value,
+      });
+    setIsPasswordError(false);
+    setPasswordError("");
+  }
 
   function handleNameChange(event) {
     if (event.target.value === "")
@@ -93,6 +93,7 @@ export default function Register() {
 
   function handleAddressChange(event) {
     setAddress(event.target.value);
+    console.log(address);
     if (event.target.value === "")
       setUserInformation({ ...userInformation, Address: null });
     else
@@ -124,10 +125,10 @@ export default function Register() {
   ]);
 
   function setPasswordConfirmMessage() {
-    if (passwordConfirmation == "") setPasswordConfirmMsg("");
+    if (passwordConfirmation === "") setPasswordConfirmMsg("");
     if (
       passwordConfirmation &&
-      passwordConfirmation != userInformation.Password
+      passwordConfirmation !== userInformation.Password
     )
       setPasswordConfirmMsg("Password does not match");
     else setPasswordConfirmMsg("");
@@ -164,18 +165,17 @@ export default function Register() {
           }
           //alert(error.response.data.errors.Email[0]);
 
-          if (error.response.data.errors.FirstName)
-            //  setNameError(error.response.data.errors.FirstName[0]);
-            alert(error.response.data.errors.FirstName[0]);
+          //if (error.response.data.errors.FirstName)
+          //alert(error.response.data.errors.FirstName[0]);
 
-          if (error.response.data.errors.Password) {
-            setPasswordError(error.response.data.errors.Password[0]);
-            setIsPasswordError(true);
-          }
+          // if (error.response.data.errors.Password) {
+          setPasswordError(error.response.data.errors.Password[0]);
+          setIsPasswordError(true);
+          // }
           //alert(error.response.data.errors.Password[0]);
 
-          if (error.response.data.errors.Address)
-            alert(error.response.data.errors.Address[0]);
+          //if (error.response.data.errors.Address)
+          //alert(error.response.data.errors.Address[0]);
         }
       });
   }
@@ -202,11 +202,7 @@ export default function Register() {
         id="FirstName"
         label="First Name"
         required
-        // placeholder="First Name"
         onChange={handleNameChange}
-        // error={false}
-        // helperText={nameError}
-        // helperText="Incorrect entry."
       />
 
       <TextField
@@ -224,11 +220,7 @@ export default function Register() {
         error={isEmailError}
         helperText={emailError}
       />
-      {/* <Input placeholder="Address" /> */}
-      <FormControl
-        sx={{ m: 1, width: "440px" }}
-        required
-      >
+      <FormControl sx={{ m: 1, width: "440px" }} required>
         <InputLabel id="demo-simple-select-helper-label">Address</InputLabel>
         <Select
           labelId="demo-simple-select-helper-label"
@@ -246,14 +238,7 @@ export default function Register() {
           <MenuItem value={"Jeddah"}>Jeddah</MenuItem>
           <MenuItem value={"Makkah"}>Makkah</MenuItem>
         </Select>
-        <FormHelperText></FormHelperText>
       </FormControl>
-      {/* <TextField
-        id="Password"
-        label="Password"
-        onChange={handleChange}
-        type="password"
-      /> */}
 
       <FormControl
         sx={{ m: 1, width: "440px" }}
@@ -288,14 +273,8 @@ export default function Register() {
           {passwordError}
         </FormHelperText>
       </FormControl>
-      {/* 
-      <TextField
-        label="Confirm Password"
-        onChange={handleConfirmPasswordChange}
-        type="password"
-      /> */}
 
-      <FormControl sx={{ m: 1 }} variant="outlined" required>
+      <FormControl sx={{ m: 1, width: "440px" }} variant="outlined" required>
         <InputLabel htmlFor="outlined-adornment-password">
           Confirm Password
         </InputLabel>

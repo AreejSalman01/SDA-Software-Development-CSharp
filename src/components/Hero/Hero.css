@@ -1,6 +1,37 @@
- /* .hero {
-    height: 800px;
-    background-image: url("../../Images/Wave SVG.png");
-    background-blend-mode: multiply;
-    background-size: cover;
-}  */
+ /* .first-section {
+     display: flex;
+     margin-top: 70px;
+     justify-content: space-around;
+     height: 700px;
+ }
+
+
+ .head h1 {
+     font-size: 80px;
+        text-align: center;
+ }
+
+ .banner {
+     background-color: #E7CCCC;
+     width: 100%;
+     height: 500px;
+ }
+
+ .homeImage {
+     height: 500px;
+     width: 500px;
+ }
+
+ .hero {
+     display: flex;
+     flex-direction: column;
+ } */
+
+ /* .second-image{
+    position: relative;
+} */
+
+ /* .image-text{
+    position: absolute;
+    margin-top: 0;
+} */

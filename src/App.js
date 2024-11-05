@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import "bootstrap/dist/css/bootstrap.min.css";
 
 import "./App.css";
 import ProductsPage from "./pages/ProductsPage";
@@ -12,6 +13,9 @@ import HomePage from "./pages/HomePage";
 import RegisterPage from "./pages/RegisterPage";
 import LoginPage from "./pages/LoginPage";
 import AccountCreatedPage from "./pages/AccountCreatedPage";
+import UserProfile from "./components/User/UserProfile";
+import ProtectedRoute from "./Utils/ProtectedRoute";
+import DashboardPage from "./pages/DashboardPage";
 
 function App() {
   const [productResponse, setProductRespons] = useState({
@@ -29,17 +33,18 @@ function App() {
   const [allProductsCount, setAllProductsCount] = useState(0);
   const [partialProductCount, setpartialProductCount] = useState(0);
 
-  const handleChange = (event, value) => {
+  const handlePageChange = (event, value) => {
     setPage(value);
   };
 
-  const limit = 4;
+  const limit = 10;
   const offset = (page - 1) * limit; // offset changes when page changes
 
   // console.log(productsUrl);
 
   function getUrl(searchTerm, minPrice) {
     let productsUrl = `http://localhost:5053/api/v1/products?&offset=${offset}&limit=${limit}&MaxPrice=${maxPrice}`;
+   http://localhost:5053/api/v1/products?&offset=0&limit=10
 
     if (searchTerm) productsUrl += `&search=${searchTerm}`;
 
@@ -51,26 +56,60 @@ function App() {
       .get(getUrl(searchTerm, minPrice))
       .then((response) => {
         setProductRespons(response.data);
-        setAllProductsCount(response.data.totalCount);
+        setAllProductsCount(response.data.totalCount);//13
         setProductList(response.data.products);
-        setpartialProductCount(response.data.partialCount);
+        setpartialProductCount(response.data.partialCount);//13 
         setLoading(false);
         // console.log(response.data.products.length);
         console.log(response);
       }) //successfull fetch
       .catch((error) => {
         setError(error);
-        setLoading(false);      });
+        setLoading(false);
+      });
   }
 
   useEffect(() => {
     fetchProducts();
   }, [offset, searchTerm, minPrice, maxPrice]); //in dependency array we add something that change
 
+  const getUserDataUrl = "http://localhost:5053/api/v1/users/auth";
+  const [userProfile, setUserProfile] = useState(null);
+  const [userDataLoading, setUserDataLoading] = useState(true);
+
+  function getUserData() {
+    setUserDataLoading(true);
+    const token = localStorage.getItem("token");
+
+    axios
+      .get(getUserDataUrl, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      })
+      .then((response) => {
+        setUserProfile(response.data);
+        console.log(response);
+        setUserDataLoading(false);
+      })
+      .catch((error) => {
+        console.log(error);
+        setUserDataLoading(false);
+      });
+  }
+
+  useEffect(() => {
+    getUserData();
+  }, []);
+
+  let isAuthenticate = userProfile ? true : false;
+
   const router = createBrowserRouter([
     {
       path: "/",
-      element: <Layout />,
+      element: (
+        <Layout isAuthenticate={isAuthenticate} userProfile={userProfile} />
+      ),
       children: [
         {
           path: "/",
@@ -85,7 +124,7 @@ function App() {
               productList={productList}
               productsCount={partialProductCount} //partial so number of pages changes
               page={page}
-              handleChange={handleChange}
+              handlePageChange={handlePageChange}
               limit={limit}
               setSearchTerm={setSearchTerm}
               setMinPrice={setMinPrice}
@@ -107,12 +146,43 @@ function App() {
         },
         {
           path: "/login",
-          element: <LoginPage />,
+          element: <LoginPage getUserData={getUserData} />,
         },
         {
           path: "/accountcreated",
-          element: <AccountCreatedPage/>
+          element: <AccountCreatedPage />,
         },
+        {
+          path: "/profile",
+
+          element: (
+            <ProtectedRoute
+              isAuthenticate={isAuthenticate}
+              userDataLoading={userDataLoading}
+              element={
+                <UserProfile
+                  userProfile={userProfile}
+                  setUserProfile={setUserProfile}
+                />
+              }
+            />
+          ),
+        },
+
+        {
+          path: "/dashboard",
+
+          element: (
+            <ProtectedRoute
+              isAuthenticate={isAuthenticate}
+              userDataLoading={userDataLoading}
+              checkAdmin={true}
+              userProfile={userProfile}
+              element={<DashboardPage />}
+            />
+          ),
+        },
+
         {
           path: "*",
           element: <NotFoundPage />,
@@ -128,7 +198,7 @@ function App() {
         productList={productList}
         productsCount={partialProductCount} //partial so number of pages changes
         page={page}
-        handleChange={handleChange}
+        handlePageChange={handlePageChange}
         limit={limit}
         setSearchTerm={setSearchTerm}
         setMinPrice={setMinPrice}

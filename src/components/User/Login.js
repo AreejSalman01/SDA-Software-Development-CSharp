@@ -7,16 +7,22 @@ import InputAdornment from "@mui/material/InputAdornment";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import { Button, TextField } from "@mui/material";
+import Typography from "@mui/material/Typography";
 
 import "./User.css";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-export default function Login() {
+
+
+export default function Login({ getUserData }) {
   const [userInformation, setUserInformation] = useState({
     Email: null,
     Password: null,
   });
   const loginUrl = "http://localhost:5053/api/v1/users/signIn";
+  const [emailError, setEmailError] = useState("");
+  const [isEmailError, setIsEmailError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   const [showPassword, setShowPassword] = React.useState(false);
   const [isLoginButtonEnabled, setIsLoginButtonEnabled] = useState(false);
   const navigate = useNavigate();
@@ -31,14 +37,26 @@ export default function Login() {
     event.preventDefault();
   };
 
-  function handleChange(event) {
+  function handleEmailChange(event) {
     if (event.target.value === "")
-      setUserInformation({ ...userInformation, [event.target.id]: null });
-    //when user remove the text it should be null
+      setUserInformation({ ...userInformation, Email: null });
     else
       setUserInformation({
         ...userInformation,
-        [event.target.id]: event.target.value,
+        Email: event.target.value,
+      });
+
+    setIsEmailError(false);
+    setEmailError("");
+  }
+
+  function handlePasswordChange(event) {
+    if (event.target.value === "")
+      setUserInformation({ ...userInformation, Password: null });
+    else
+      setUserInformation({
+        ...userInformation,
+        Password: event.target.value,
       });
   }
   console.log(userInformation);
@@ -49,24 +67,35 @@ export default function Login() {
       .then((response) => {
         if (response.status === 200) {
           localStorage.setItem("token", response.data);
-          navigate("/");
         }
       })
-      .catch((error) => console.log(error));
+      .then(() => getUserData())
+      .then(() => navigate("/"))
+      .catch((error) => {
+        console.log(error);
+        if (error.status === 404 || error.status === 401) {
+          setErrorMessage(
+            "The password or email you entered is incorrect. Please check again."
+          );
+        }
+
+        if (error.status === 401) {
+          //password is not correct
+        }
+
+        if (error.status === 400)
+          if (error.response.data.errors.Email) {
+            setEmailError(error.response.data.errors.Email[0]);
+            setIsEmailError(true);
+          }
+      });
   }
 
-    useEffect(() => {
-      if (
-        userInformation.Password &&
-        userInformation.Email
-      ) {
-        setIsLoginButtonEnabled(true);
-      } else setIsLoginButtonEnabled(false);
-    }, [
-      userInformation.Password,
-      userInformation.Email,
-    ]);
-
+  useEffect(() => {
+    if (userInformation.Password && userInformation.Email) {
+      setIsLoginButtonEnabled(true);
+    } else setIsLoginButtonEnabled(false);
+  }, [userInformation.Password, userInformation.Email]);
 
   return (
     <div className="form-container">
@@ -74,14 +103,16 @@ export default function Login() {
       <TextField
         id="Email"
         label="Email"
-        onChange={handleChange}
+        onChange={handleEmailChange}
         sx={{ m: 1, width: "440px" }}
+        error={isEmailError}
+        helperText={emailError}
       />
       <FormControl sx={{ m: 1, width: "440px" }} variant="outlined">
         <InputLabel htmlFor="outlined-adornment-password">Password</InputLabel>
         <OutlinedInput
           fullWidth
-          onChange={handleChange}
+          onChange={handlePasswordChange}
           id="Password"
           type={showPassword ? "text" : "password"}
           endAdornment={
@@ -110,6 +141,9 @@ export default function Login() {
       >
         Login
       </Button>
+      <Typography variant="caption" color="error">
+        {errorMessage}
+      </Typography>
     </div>
   );
 }

@@ -1,17 +1,23 @@
 /* styling for NavBar here */
-.nav {
+/* .nav {
     display: flex;
     justify-content: space-around;
     align-items: center;
     width: 100%;
     height: 80px;
-    background-color: #C1CFA1;
-    /* C1CFA1 */
+    background-color: #EDE8DC;
+    C1CFA1
     overflow: hidden;
-}
+    margin-top: 6px;
+} */
 
 .logo {
     width: 150px;
     height: 150px;
     overflow: hidden;
+}
+
+.home {
+    background-color: #EDE8DC;
+    border-radius: 50px;
 }

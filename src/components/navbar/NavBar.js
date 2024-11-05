@@ -5,11 +5,24 @@ import FavoriteIcon from "@mui/icons-material/Favorite";
 import HomeIcon from "@mui/icons-material/Home";
 import { Link } from "react-router-dom";
 import StoreIcon from "@mui/icons-material/Store";
+import { Navbar, Nav, Container, Image } from "react-bootstrap";
+import Button from "@mui/material/Button";
+import LocalMallIcon from "@mui/icons-material/LocalMall";
+import { pink } from "@mui/material/colors";
+import ShoppingCartTwoToneIcon from "@mui/icons-material/ShoppingCartTwoTone";
+import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 
 import "./NavBar.css";
-import logo from "../../Images/logo.png"
+import logo from "../../Images/logo.png";
 
-export default function NavBar() {
+export default function NavBar({ isAuthenticate, userProfile }) {
+  // const theme = createTheme({
+  //   palette: {
+  //     primary: {
+  //       main: "#A5B68D",
+  //     }
+  //   }
+  // });
   const [value, setValue] = React.useState("home");
 
   const handleChange = (event, newValue) => {
@@ -17,40 +30,121 @@ export default function NavBar() {
   };
 
   return (
-    <div className="nav">
-      <img src={logo} alt="logo" className="logo" />
-      {/* <BottomNavigation
-        sx={{ width: 500, backgroundColor: "transparent" }}
-        value={value}
-        onChange={handleChange}
-      >
-        <BottomNavigationAction
-          LinkComponent={Link}
-          to="/"
-          label="Home"
-          value="home"
-          icon={<HomeIcon />}
-        />
-        <BottomNavigationAction
-          LinkComponent={Link}
-          to="/products"
-          label="Products"
-          value="products"
-          icon={<StoreIcon />}
-        />
-        <BottomNavigationAction
-          LinkComponent={Link}
-          to="/wishList"
-          label="Wishlist"
-          value="wishlist"
-          icon={<FavoriteIcon />}
-        />
-      </BottomNavigation> */}
+    // <div className="nav">
+    //   <img src={logo} alt="logo" className="logo" />
+    //   {/* <BottomNavigation
+    //     sx={{ width: 500, backgroundColor: "transparent" }}
+    //     value={value}
+    //     onChange={handleChange}
+    //   >
+    //     <BottomNavigationAction
+    //       LinkComponent={Link}
+    //       to="/"
+    //       label="Home"
+    //       value="home"
+    //       icon={<HomeIcon />}
+    //     />
+    //     <BottomNavigationAction
+    //       LinkComponent={Link}
+    //       to="/products"
+    //       label="Products"
+    //       value="products"
+    //       icon={<StoreIcon />}
+    //     />
+    //     <BottomNavigationAction
+    //       LinkComponent={Link}
+    //       to="/wishList"
+    //       label="Wishlist"
+    //       value="wishlist"
+    //       icon={<FavoriteIcon />}
+    //     />
+    //   </BottomNavigation> */}
 
-      <Link to="/">Home</Link>
-      <Link to="/products">Products</Link>
-      <Link to="/wishList">wishList</Link>
-      <Link to="/login">Login</Link>
-    </div>
+    //   <Link to="/">Home</Link>
+    //   <Link to="/products">Products</Link>
+    //   <Link to="/wishList">wishList</Link>
+    //   <Link to="/login">Login</Link>
+    // </div>
+    <Navbar
+      style={{ backgroundColor: "#A5B68D" }}
+      // bg="dark"
+      // variant="dark"
+      className="rounded-pill m-1"
+    >
+      <Container>
+        <Nav className="ml-auto">
+          <div className="home">
+            <Nav.Link href="/">Home</Nav.Link>
+          </div>
+          {userProfile && userProfile.role === "Admin" ? (
+            ""
+          ) : (
+            <div style={{display: "flex"}}>
+              <Nav.Link href="/products">Products</Nav.Link>
+              <Nav.Link href="/wishlist">Wish List</Nav.Link>
+            </div>
+          )}
+        </Nav>
+        <Navbar.Brand href="/">
+          <Image
+            src={logo}
+            width="80"
+            height="80"
+            className="d-inline-block align-top"
+            alt="Logo"
+          />
+        </Navbar.Brand>
+        <Nav className="ml-auto">
+          {/* <Nav.Link href="#">Articles</Nav.Link> */}
+          {/* <button
+            style={{
+              backgroundColor: "#A5B68D",
+              borderRadius: 50,
+              color: "black",
+            }}
+            class="btn btn-sm btn-outline-secondary"
+            type="button"
+          >
+            Main button
+          </button> */}
+          {isAuthenticate && userProfile.role === "Admin" ? (
+            <Nav.Link href="/dashboard">Dashboard</Nav.Link>
+          ) : (
+            <ShoppingCartOutlinedIcon sx={{ fontSize: 30 }} />
+          )}
+          {isAuthenticate ? (
+            <Link to="/profile">
+              <Button
+                variant="outlined"
+                style={{
+                  backgroundColor: "#EDE8DC",
+                  borderRadius: 50,
+                  color: "black",
+                  // width: 90,
+                  marginLeft: 15,
+                }}
+              >
+                Welcome {userProfile.firstName}
+              </Button>
+            </Link>
+          ) : (
+            <Link to="/login">
+              <Button
+                variant="outlined"
+                style={{
+                  backgroundColor: "#EDE8DC",
+                  borderRadius: 50,
+                  color: "black",
+                  width: 90,
+                  marginLeft: 15,
+                }}
+              >
+                Login
+              </Button>
+            </Link>
+          )}
+        </Nav>
+      </Container>
+    </Navbar>
   );
 }

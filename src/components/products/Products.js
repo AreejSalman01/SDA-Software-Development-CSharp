@@ -11,7 +11,7 @@ export default function Products({
   productList,
   productsCount,
   page,
-  handleChange,
+  handlePageChange,
   limit,
 }) {
   
@@ -38,7 +38,7 @@ export default function Products({
       <ProductsPagination
         productsCount={productsCount}
         page={page}
-        handleChange={handleChange}
+        handlePageChange={handlePageChange}
         limit={limit}
       />
     </div>
