@@ -18,10 +18,10 @@ import ProtectedRoute from "./Utils/ProtectedRoute";
 import DashboardPage from "./pages/DashboardPage";
 
 function App() {
-  const [productResponse, setProductRespons] = useState({
-    products: [],
-    totalCount: 0,
-  });
+  // const [productResponse, setProductRespons] = useState({
+  //   products: [],
+  //   totalCount: 0,
+  // });
   const [page, setPage] = useState(1);
   const [productList, setProductList] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
@@ -30,7 +30,7 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const [allProductsCount, setAllProductsCount] = useState(0);
+  // const [allProductsCount, setAllProductsCount] = useState(0);
   const [partialProductCount, setpartialProductCount] = useState(0);
 
   const handlePageChange = (event, value) => {
@@ -44,7 +44,6 @@ function App() {
 
   function getUrl(searchTerm, minPrice) {
     let productsUrl = `http://localhost:5053/api/v1/products?&offset=${offset}&limit=${limit}&MaxPrice=${maxPrice}`;
-   http://localhost:5053/api/v1/products?&offset=0&limit=10
 
     if (searchTerm) productsUrl += `&search=${searchTerm}`;
 
@@ -55,10 +54,10 @@ function App() {
     axios
       .get(getUrl(searchTerm, minPrice))
       .then((response) => {
-        setProductRespons(response.data);
-        setAllProductsCount(response.data.totalCount);//13
+        // setProductRespons(response.data);
+        // setAllProductsCount(response.data.totalCount); //13
         setProductList(response.data.products);
-        setpartialProductCount(response.data.partialCount);//13 
+        setpartialProductCount(response.data.partialCount); //13
         setLoading(false);
         // console.log(response.data.products.length);
         console.log(response);
@@ -192,21 +191,6 @@ function App() {
   ]);
 
   return <RouterProvider router={router} />;
-  return (
-    <div className="App">
-      <ProductsPage
-        productList={productList}
-        productsCount={partialProductCount} //partial so number of pages changes
-        page={page}
-        handlePageChange={handlePageChange}
-        limit={limit}
-        setSearchTerm={setSearchTerm}
-        setMinPrice={setMinPrice}
-        setMaxPrice={setMaxPrice}
-      />
-      {/*why not passing setPage instead of handleChange*/}
-    </div>
-  );
 }
 
 export default App;

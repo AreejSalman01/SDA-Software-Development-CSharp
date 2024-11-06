@@ -13,7 +13,6 @@ import "./User.css";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
-
 export default function Login({ getUserData }) {
   const [userInformation, setUserInformation] = useState({
     Email: null,
@@ -68,6 +67,7 @@ export default function Login({ getUserData }) {
         if (response.status === 200) {
           localStorage.setItem("token", response.data);
         }
+        console.log(response);
       })
       .then(() => getUserData())
       .then(() => navigate("/"))

@@ -1,0 +1,217 @@
+import React, { useState, useEffect } from "react";
+import TextField from "@mui/material/TextField";
+import Box from "@mui/material/Box";
+import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import FormControl from "@mui/material/FormControl";
+import Select from "@mui/material/Select";
+import axios from "axios";
+import InputAdornment from "@mui/material/InputAdornment";
+import Button from "@mui/material/Button";
+
+import "./CreateProductForm.css";
+export default function CreateProductForm(props) {
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
+  const [productInfo, setProductInfo] = useState({
+    ProductName: "",
+    Price: "",
+    StockQuantity: "",
+    ImageUrl: "",
+    storageCapacity: "",
+    color: "",
+    network: "",
+    screenSize: "",
+    operatingSystem: "",
+    BrandId: "",
+  });
+
+  function onChangeHandle(event) {
+    setProductInfo({ ...productInfo, [event.target.name]: event.target.value });
+  }
+
+  function handleCreateProduct() {
+    // e.preventDefault();
+    const createProductUrl = "http://localhost:5053/api/v1/products";
+    axios
+      .post(createProductUrl, productInfo, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+      })
+      .then((response) => {
+        if (response.status === 200) alert("Product added succesfully!");
+        props.fetchProducts();
+      })
+      .catch((error) => console.log(error));
+    props.toggle();
+  }
+
+  const [brandsList, setBrandsList] = useState([]);
+  const url = "http://localhost:5053/api/v1/brands";
+
+  function fetchBrands() {
+    axios
+      .get(url)
+      .then((response) => {
+        setLoading(false);
+        setBrandsList(response.data);
+        // console.log(response.data);
+        // console.log(response);
+      }) //successfull fetch
+      .catch((error) => {
+        setError(error);
+        setLoading(false);
+      });
+  }
+
+  useEffect(() => {
+    fetchBrands();
+  }, []);
+
+  console.log(productInfo);
+  return (
+    <div className="popup">
+      <div className="popup-inner">
+        <h2>Create New Product</h2>
+        <TextField
+          variant="outlined"
+          name="ProductName"
+          label="Product Name"
+          sx={{ m: 1, width: "220px" }}
+          onChange={onChangeHandle}
+        />
+        <TextField
+          slotProps={{
+            input: {
+              endAdornment: <InputAdornment position="end">SAR</InputAdornment>,
+            },
+          }}
+          type="number"
+          variant="outlined"
+          name="Price"
+          label="Product Price"
+          type="number"
+          sx={{ m: 1, width: "220px" }}
+          onChange={onChangeHandle}
+        />
+        <TextField
+          variant="outlined"
+          name="ImageUrl"
+          label="Image"
+          sx={{ m: 1, width: "220px" }}
+          onChange={onChangeHandle}
+        />
+        <TextField
+          variant="outlined"
+          name="color"
+          label="Color"
+          sx={{ m: 1, width: "220px" }}
+          onChange={onChangeHandle}
+        />
+        <TextField
+          variant="outlined"
+          name="StockQuantity"
+          label="Stock Quantity"
+          type="number"
+          sx={{ m: 1, width: "220px" }}
+          onChange={onChangeHandle}
+        />
+        <TextField
+          slotProps={{
+            input: {
+              endAdornment: (
+                <InputAdornment position="end">Inches</InputAdornment>
+              ),
+            },
+          }}
+          type="number"
+          variant="outlined"
+          name="screenSize"
+          label="Screen Size"
+          sx={{ m: 1, width: "220px" }}
+          onChange={onChangeHandle}
+        />
+        <FormControl
+          labelId="formcontrol"
+          sx={{ m: 1, width: "220px" }}
+          sx={{ m: 1, width: "220px" }}
+        >
+          <InputLabel id="demo-simple-select-label">
+            Operating System
+          </InputLabel>
+          <Select
+            labelId="demo-simple-select-label"
+            name="operatingSystem"
+            value={productInfo.operatingSystem}
+            label="perating System"
+            onChange={onChangeHandle}
+          >
+            <MenuItem value="Android">Android</MenuItem>
+            <MenuItem value="iOS">iOS</MenuItem>
+            <MenuItem value="HarmonyOS">HarmonyOS</MenuItem>
+            <MenuItem value="Other">Other</MenuItem>
+          </Select>
+        </FormControl>
+        <FormControl sx={{ m: 1, width: "220px" }}>
+          <InputLabel id="demo-simple-select-label">
+            Storage Capacity
+          </InputLabel>
+          <Select
+            labelId="demo-simple-select-label"
+            name="storageCapacity"
+            value={productInfo.storageCapacity}
+            label="Storage Capacity"
+            onChange={onChangeHandle}
+          >
+            <MenuItem value="32 GB">32 GB</MenuItem>
+            <MenuItem value="64 GB">64 GB</MenuItem>
+            <MenuItem value="128 GB">128 GB</MenuItem>
+            <MenuItem value="256 GB">256 GB</MenuItem>
+            <MenuItem value="512 GB">512 GB</MenuItem>
+            <MenuItem value="1 TB">1 TB</MenuItem>
+          </Select>
+        </FormControl>
+        <FormControl sx={{ m: 1, width: "220px" }}>
+          <InputLabel id="demo-simple-select-label">Network</InputLabel>
+          <Select
+            labelId="demo-simple-select-label"
+            name="network"
+            value={productInfo.network}
+            label="Network"
+            onChange={onChangeHandle}
+          >
+            <MenuItem value={"3G"}>3G</MenuItem>
+            <MenuItem value={"4G (LTE)"}>4G&nbsp;(LTE)</MenuItem>
+            <MenuItem value={"5G"}>5G</MenuItem>
+          </Select>
+        </FormControl>
+        <FormControl sx={{ m: 1, width: "220px" }}>
+          <InputLabel id="demo-simple-select-label">Brand</InputLabel>
+          <Select
+            labelId="demo-simple-select-label"
+            name="BrandId"
+            value={productInfo.brandId}
+            label="Brand"
+            onChange={onChangeHandle}
+          >
+            {brandsList.map((brand) => {
+              return (
+                <MenuItem key={brand.brandId} value={brand.brandId}>
+                  {brand.brandName}
+                </MenuItem>
+              );
+            })}
+          </Select>
+        </FormControl>
+
+        <Button onClick={() => handleCreateProduct()}>Add</Button>
+        <button type="submit">Login</button>
+        <button onClick={props.toggle}>Close</button>
+      </div>
+    </div>
+  );
+}

@@ -184,7 +184,7 @@ export default function EditPrfile({ userProfile, setUserProfile }) {
           variant="filled"
           sx={{ width: "100%" }}
         >
-          {snackBarMsg}{" "}
+          {snackBarMsg}
         </Alert>
       </Snackbar>
     </div>
