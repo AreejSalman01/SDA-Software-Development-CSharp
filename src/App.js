@@ -16,6 +16,9 @@ import AccountCreatedPage from "./pages/AccountCreatedPage";
 import UserProfile from "./components/User/UserProfile";
 import ProtectedRoute from "./Utils/ProtectedRoute";
 import DashboardPage from "./pages/DashboardPage";
+import CreateProductPage from "./pages/CreateProductPage";
+import { Snackbar } from "@mui/material";
+import Alert from "@mui/material/Alert";
 
 function App() {
   // const [productResponse, setProductRespons] = useState({
@@ -103,6 +106,19 @@ function App() {
 
   let isAuthenticate = userProfile ? true : false;
 
+  const [snackBarMessage, setSnackBarMessage] = useState("");
+  const [severity, setSseverity] = useState("");
+
+  const [openBar, setBarOpen] = useState(false);
+
+  const handleBarClose = (event, reason) => {
+    if (reason === "clickaway") {
+      return;
+    }
+
+    setBarOpen(false);
+  };
+
   const router = createBrowserRouter([
     {
       path: "/",
@@ -177,7 +193,33 @@ function App() {
               userDataLoading={userDataLoading}
               checkAdmin={true}
               userProfile={userProfile}
-              element={<DashboardPage />}
+              element={
+                <DashboardPage
+                  // setBarOpen={setBarOpen}
+                  // setSnackBarMessage={setSnackBarMessage}
+                  // setSseverity={setSseverity}
+                />
+              }
+            />
+          ),
+        },
+
+        {
+          path: "/create-product",
+
+          element: (
+            <ProtectedRoute
+              isAuthenticate={isAuthenticate}
+              userDataLoading={userDataLoading}
+              checkAdmin={true}
+              userProfile={userProfile}
+              element={
+                <CreateProductPage
+                  setBarOpen={setBarOpen}
+                  setSnackBarMessage={setSnackBarMessage}
+                  setSseverity={setSseverity}
+                />
+              }
             />
           ),
         },
@@ -190,7 +232,21 @@ function App() {
     },
   ]);
 
-  return <RouterProvider router={router} />;
+  return (
+    <div>
+      <RouterProvider router={router} />
+      <Snackbar autoHideDuration={6000} open={openBar} onClose={handleBarClose}>
+        <Alert
+          onClose={handleBarClose}
+          severity={severity}
+          variant="outlined"
+          sx={{ width: "100%" }}
+        >
+          {snackBarMessage}
+        </Alert>
+      </Snackbar>
+    </div>
+  );
 }
 
 export default App;

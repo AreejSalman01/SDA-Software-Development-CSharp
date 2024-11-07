@@ -9,7 +9,11 @@ import ProductsDashboared from "./ProductsDashboard";
 import OrdersDashBoared from "./OrdersDashboard";
 import UsersDashboard from "./UsersDashboard";
 
-export default function Dashboard() {
+export default function Dashboard(
+  {
+    // setBarOpen, setSnackBarMessage, setSseverity
+  }
+) {
   const [value, setValue] = React.useState("1");
 
   const handleChange = (event, newValue) => {
@@ -32,7 +36,11 @@ export default function Dashboard() {
             </TabList>
           </Box>
           <TabPanel value="1">
-            <ProductsDashboared />
+            <ProductsDashboared
+              // setBarOpen={setBarOpen}
+              // setSnackBarMessage={setSnackBarMessage}
+              // setSseverity={setSseverity}
+            />
           </TabPanel>
           <TabPanel value="2">
             <UsersDashboard />

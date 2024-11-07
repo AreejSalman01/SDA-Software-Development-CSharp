@@ -1,17 +1,11 @@
 import React, { useEffect, useState } from "react";
-import Box from "@mui/material/Box";
-import Collapse from "@mui/material/Collapse";
-import IconButton from "@mui/material/IconButton";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
-import Typography from "@mui/material/Typography";
 import Paper from "@mui/material/Paper";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import {
   Button,
   CircularProgress,
@@ -22,21 +16,26 @@ import axios from "axios";
 import SearchIcon from "@mui/icons-material/Search";
 
 import Row from "./ProductRow";
-import CreateProductForm from "./CreateProductForm";
 
+import { Link } from "react-router-dom";
 
-export default function ProductsDashboard() {
+export default function ProductsDashboard(
+  // setBarOpen,
+  // setSnackBarMessage,
+  // setSseverity
+) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [search, setSearch] = useState("");
   const [rows, setRows] = useState(null);
+  //**********/for snackbar
 
   //Create product form
-  const [seen, setSeen] = useState(false);
+  // const [seen, setSeen] = useState(false);
 
-  function togglePop() {
-    setSeen(!seen);
-  }
+  // function togglePop() {
+  //   setSeen(!seen);
+  // }
 
   function onChangeHandler(event) {
     setSearch(event.target.value);
@@ -61,6 +60,12 @@ export default function ProductsDashboard() {
   useEffect(() => {
     fetchProducts();
   }, [url]);
+
+  // function createHandler()
+  // {
+  //   navigator
+  //   <CreateProductPage/>
+  // }
 
   if (loading) {
     return (
@@ -93,8 +98,23 @@ export default function ProductsDashboard() {
           }}
         />
       </div>
-      <Button onClick={togglePop}>Create New Product</Button>
-      {seen ? <CreateProductForm toggle={togglePop} fetchProducts ={fetchProducts}/> : null}
+      <Link to="/create-product">
+        <Button
+        // onClick={togglePop}
+        //  onClick={createHandler}
+        >
+          Create New Product
+        </Button>
+      </Link>
+      {/* {seen ? (
+        <CreateProductForm
+          toggle={togglePop}
+          fetchProducts={fetchProducts}
+          setBarOpen={setBarOpen}
+          setSnackBarMessage={setSnackBarMessage}
+          setSseverity={setSseverity}
+        />
+      ) : null} */}
       <TableContainer component={Paper}>
         <Table aria-label="collapsible table">
           <TableHead>
@@ -114,6 +134,9 @@ export default function ProductsDashboard() {
                 key={row.productId}
                 row={row}
                 fetchProducts={fetchProducts}
+                // setBarOpen={setBarOpen}
+                // setSnackBarMessage={setSnackBarMessage}
+                // setSseverity={setSseverity}
               />
             ))}
           </TableBody>

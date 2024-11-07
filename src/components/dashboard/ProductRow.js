@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Box from "@mui/material/Box";
 import Collapse from "@mui/material/Collapse";
 import IconButton from "@mui/material/IconButton";
@@ -19,8 +19,7 @@ import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
 import Paper from "@mui/material/Paper";
 import Draggable from "react-draggable";
-import Alert from "@mui/material/Alert";
-import Snackbar from "@mui/material/Snackbar";
+import ProductForm from "./ProductForm";
 
 //Dialog/MUI
 function PaperComponent(props) {
@@ -37,7 +36,10 @@ function PaperComponent(props) {
 export default function ProductRow(props) {
   //   const [openSnackBar, setOpenSnackBar] = useState(false);
   //   const [severity, setSeverity] = useState("");
-  const { row, fetchProducts } = props;
+  const { row, fetchProducts, 
+   // setBarOpen, setSnackBarMessage, setSseverity 
+  } =
+    props;
   const [open, setOpen] = useState(false);
 
   //   const handleSnackBarClose = (event, reason) => {
@@ -60,20 +62,24 @@ export default function ProductRow(props) {
       })
       .then((rseponse) => {
         if (rseponse.status === 204) {
-          // alert("Product deleted successfully");
+          alert("Product deleted successfully");
           //   setSeverity("success");
           //   setOpenSnackBar(true);
-          setBarOpen(true);
-
+          // setSnackBarMessage("Product has been deleted successfully!");
+          // setSseverity("success");
+          // setBarOpen(true);
           fetchProducts();
         }
       })
       .catch((error) => {
         alert("Error delteting the product");
+        // setSnackBarMessage("Error deleteting the product");
+        // setSseverity("error");
         console.log(error);
       });
   }
 
+  function editHandler() {}
   const [openConfirmDialog, setOpenConfirmDialog] = React.useState(false);
 
   const handleClickOpen = () => {
@@ -82,16 +88,6 @@ export default function ProductRow(props) {
 
   const handleClose = () => {
     setOpenConfirmDialog(false);
-  };
-
-  const [openBar, setBarOpen] = React.useState(false);
-
-  const handleBarClose = (event, reason) => {
-    if (reason === "clickaway") {
-      return;
-    }
-
-    setBarOpen(false);
   };
 
   return (
@@ -118,7 +114,7 @@ export default function ProductRow(props) {
         <TableCell>{row.price}</TableCell>
         <TableCell>{row.stockQuantity}</TableCell>
         <TableCell>
-          <Button>Edit</Button>
+          <Button onClick={editHandler}>Edit</Button>
         </TableCell>
         <TableCell>
           <Button
@@ -200,17 +196,6 @@ export default function ProductRow(props) {
           This is a success Alert inside a Snackbar!
         </Alert>
       </Snackbar> */}
-
-      <Snackbar open={openBar} autoHideDuration={6000} onClose={handleBarClose}>
-        <Alert
-          onClose={handleBarClose}
-          severity="success"
-          variant="filled"
-          sx={{ width: "100%" }}
-        >
-          This is a success Alert inside a Snackbar!
-        </Alert>
-      </Snackbar>
     </React.Fragment>
   );
 }
