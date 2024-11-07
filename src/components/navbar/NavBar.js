@@ -79,7 +79,7 @@ export default function NavBar({ isAuthenticate, userProfile }) {
           {userProfile && userProfile.role === "Admin" ? (
             ""
           ) : (
-            <div style={{display: "flex"}}>
+            <div style={{ display: "flex" }}>
               <Nav.Link href="/products">Products</Nav.Link>
               <Nav.Link href="/wishlist">Wish List</Nav.Link>
             </div>
@@ -110,7 +110,12 @@ export default function NavBar({ isAuthenticate, userProfile }) {
           {isAuthenticate && userProfile.role === "Admin" ? (
             <Nav.Link href="/dashboard">Dashboard</Nav.Link>
           ) : (
-            <ShoppingCartOutlinedIcon sx={{ fontSize: 30 }} />
+            // <ShoppingCartOutlinedIcon sx={{ fontSize: 30 }} />
+            <BottomNavigationAction
+              LinkComponent={Link}
+              to="/cart"
+              icon={<ShoppingCartOutlinedIcon />}
+            />
           )}
           {isAuthenticate ? (
             <Link to="/profile">

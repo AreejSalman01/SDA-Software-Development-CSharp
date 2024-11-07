@@ -13,25 +13,33 @@ export default function Products({
   page,
   handlePageChange,
   limit,
+  cartList,
+  setCartList,
 }) {
-  
-    if (loading) {
-      return (
-        <div className="load">
-          <CircularProgress disableShrink />
-        </div>
-      );
-    }
+  if (loading) {
+    return (
+      <div className="load">
+        <CircularProgress disableShrink />
+      </div>
+    );
+  }
 
-    if (error) {
-      return <div>{error.message}</div>;
-    }
+  if (error) {
+    return <div>{error.message}</div>;
+  }
 
   return (
     <div>
       <div className="products">
         {productList.map((p) => {
-          return <OneProduct key={p.productId} product={p} />;
+          return (
+            <OneProduct
+              key={p.productId}
+              product={p}
+              cartList={cartList}
+              setCartList={setCartList}
+            />
+          );
         })}
       </div>
 

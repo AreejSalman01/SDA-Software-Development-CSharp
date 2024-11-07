@@ -16,7 +16,7 @@ import "./User.css";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
-export default function Register() {
+export default function Register({ getUserData }) {
   const [address, setAddress] = useState(""); //for the checkbox
   const [userInformation, setUserInformation] = useState({
     FirstName: null,
@@ -186,9 +186,10 @@ export default function Register() {
       .then((response) => {
         if (response.status === 200) {
           localStorage.setItem("token", response.data);
-          navigate("/");
         }
       })
+      .then(() => getUserData())
+      .then(() => navigate("/"))
       .catch((error) => console.log(error));
   }
 

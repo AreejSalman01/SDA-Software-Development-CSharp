@@ -14,6 +14,8 @@ export default function ProductPage({
   setSearchTerm,
   setMinPrice,
   setMaxPrice,
+  cartList,
+  setCartList,
 }) {
   return (
     <div>
@@ -27,6 +29,8 @@ export default function ProductPage({
         page={page}
         handlePageChange={handlePageChange}
         limit={limit}
+        cartList={cartList}
+        setCartList={setCartList}
       />
     </div>
   );

@@ -1,6 +1,10 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import {
+  createBrowserRouter,
+  RouterProvider,
+  useAsyncError,
+} from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 
 import "./App.css";
@@ -20,6 +24,7 @@ import CreateProductPage from "./pages/CreateProductPage";
 import { Snackbar } from "@mui/material";
 import Alert from "@mui/material/Alert";
 import EditProductPage from "./pages/EditProductPage";
+import CartPage from "./pages/CartPage";
 
 function App() {
   // const [productResponse, setProductRespons] = useState({
@@ -33,7 +38,7 @@ function App() {
   const [maxPrice, setMaxPrice] = useState(10000);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
+  const [cartList, setCartList] = useState([]);
   // const [allProductsCount, setAllProductsCount] = useState(0);
   const [partialProductCount, setpartialProductCount] = useState(0);
 
@@ -145,6 +150,8 @@ function App() {
               setSearchTerm={setSearchTerm}
               setMinPrice={setMinPrice}
               setMaxPrice={setMaxPrice}
+              cartList={cartList}
+              setCartList={setCartList}
             />
           ),
         },
@@ -157,8 +164,12 @@ function App() {
           element: <WishlistPage />,
         },
         {
+          path: "/cart",
+          element: <CartPage cartList={cartList} setCartList={setCartList} />,
+        },
+        {
           path: "/register",
-          element: <RegisterPage />,
+          element: <RegisterPage getUserData={getUserData} />,
         },
         {
           path: "/login",

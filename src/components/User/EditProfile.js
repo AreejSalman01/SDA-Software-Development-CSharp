@@ -171,7 +171,7 @@ export default function EditPrfile({ userProfile, setUserProfile }) {
       <Button
         sx={{ m: 1, width: "440px" }}
         disabled={!isSaveButtonEnabled}
-        variant="contained"
+        variant="outlined"
         onClick={updateUserData}
       >
         Save

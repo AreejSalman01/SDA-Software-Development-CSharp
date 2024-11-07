@@ -3,10 +3,10 @@ import { Button } from "@mui/material";
 import { Link } from "react-router-dom";
 import Register from "../components/User/Register";
 
-export default function RegisterPage() {
+export default function RegisterPage(getUserData) {
   return (
     <div>
-      <Register />
+      <Register getUserData={getUserData} />
       <Link to="/login">
         <Button>Go to Login</Button>
       </Link>
