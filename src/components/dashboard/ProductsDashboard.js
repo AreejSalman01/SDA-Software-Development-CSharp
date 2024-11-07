@@ -119,12 +119,13 @@ export default function ProductsDashboard(
         <Table aria-label="collapsible table">
           <TableHead>
             <TableRow>
-              <TableCell />
+              <TableCell ></TableCell>
               <TableCell>Image</TableCell>
               <TableCell>Name</TableCell>
               <TableCell>Brand</TableCell>
               <TableCell>Price&nbsp;(SAR)</TableCell>
               <TableCell>Strock Quanitity</TableCell>
+              <TableCell></TableCell>
               <TableCell></TableCell>
             </TableRow>
           </TableHead>

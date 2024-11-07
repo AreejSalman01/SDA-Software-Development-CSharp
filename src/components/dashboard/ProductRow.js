@@ -80,7 +80,6 @@ export default function ProductRow(props) {
       });
   }
 
-  function editHandler() {}
   const [openConfirmDialog, setOpenConfirmDialog] = React.useState(false);
 
   const handleClickOpen = () => {
