@@ -20,6 +20,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 import Paper from "@mui/material/Paper";
 import Draggable from "react-draggable";
 import ProductForm from "./ProductForm";
+import { Link } from "react-router-dom";
 
 //Dialog/MUI
 function PaperComponent(props) {
@@ -114,7 +115,9 @@ export default function ProductRow(props) {
         <TableCell>{row.price}</TableCell>
         <TableCell>{row.stockQuantity}</TableCell>
         <TableCell>
-          <Button onClick={editHandler}>Edit</Button>
+          <Link to={`${row.productId}`}>
+            <Button>Edit</Button>
+          </Link>
         </TableCell>
         <TableCell>
           <Button

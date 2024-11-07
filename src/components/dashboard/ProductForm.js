@@ -30,11 +30,15 @@ export default function ({ setBarOpen, setSnackBarMessage, setSseverity }) {
   });
 
   function onChangeHandle(event) {
-    setProductInfo({
-      ...productInfo,
-      [event.target.name]: event.target.value,
-    });
+    if (event.target.value == "")
+      setProductInfo({ ...productInfo, [event.target.name]: null });
+    else
+      setProductInfo({
+        ...productInfo,
+        [event.target.name]: event.target.value,
+      });
   }
+  //   console.log(productInfo)
 
   function handleCreateProduct() {
     // e.preventDefault();

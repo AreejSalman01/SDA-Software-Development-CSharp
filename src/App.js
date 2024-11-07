@@ -19,6 +19,7 @@ import DashboardPage from "./pages/DashboardPage";
 import CreateProductPage from "./pages/CreateProductPage";
 import { Snackbar } from "@mui/material";
 import Alert from "@mui/material/Alert";
+import EditProductPage from "./pages/EditProductPage";
 
 function App() {
   // const [productResponse, setProductRespons] = useState({
@@ -195,9 +196,9 @@ function App() {
               userProfile={userProfile}
               element={
                 <DashboardPage
-                  // setBarOpen={setBarOpen}
-                  // setSnackBarMessage={setSnackBarMessage}
-                  // setSseverity={setSseverity}
+                // setBarOpen={setBarOpen}
+                // setSnackBarMessage={setSnackBarMessage}
+                // setSseverity={setSseverity}
                 />
               }
             />
@@ -215,6 +216,26 @@ function App() {
               userProfile={userProfile}
               element={
                 <CreateProductPage
+                  setBarOpen={setBarOpen}
+                  setSnackBarMessage={setSnackBarMessage}
+                  setSseverity={setSseverity}
+                />
+              }
+            />
+          ),
+        },
+
+        {
+          path: "/dashboard/:productId",
+
+          element: (
+            <ProtectedRoute
+              isAuthenticate={isAuthenticate}
+              userDataLoading={userDataLoading}
+              checkAdmin={true}
+              userProfile={userProfile}
+              element={
+                <EditProductPage
                   setBarOpen={setBarOpen}
                   setSnackBarMessage={setSnackBarMessage}
                   setSseverity={setSseverity}
