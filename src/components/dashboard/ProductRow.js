@@ -37,10 +37,11 @@ function PaperComponent(props) {
 export default function ProductRow(props) {
   //   const [openSnackBar, setOpenSnackBar] = useState(false);
   //   const [severity, setSeverity] = useState("");
-  const { row, fetchProducts, 
-   // setBarOpen, setSnackBarMessage, setSseverity 
-  } =
-    props;
+  const {
+    row,
+    fetchProducts,
+    // setBarOpen, setSnackBarMessage, setSseverity
+  } = props;
   const [open, setOpen] = useState(false);
 
   //   const handleSnackBarClose = (event, reason) => {

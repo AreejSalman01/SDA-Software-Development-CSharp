@@ -42,13 +42,15 @@ export default function UserProfile({ userProfile, setUserProfile }) {
           Edit Profile
         </Button>
 
-        <Button
-          onClick={handleOnClickOrders}
-          variant="contained"
-          sx={{ width: 150, height: 40 }}
-        >
-          Orders
-        </Button>
+        {userProfile.role === "Customer" && (
+          <Button
+            onClick={handleOnClickOrders}
+            variant="contained"
+            sx={{ width: 150, height: 40 }}
+          >
+            Orders
+          </Button>
+        )}
 
         <Button
           variant="contained"
@@ -70,7 +72,7 @@ export default function UserProfile({ userProfile, setUserProfile }) {
 
       {ordersVisibility && (
         <div>
-          <UserOrders />
+          <UserOrders userProfile={userProfile} />
         </div>
       )}
     </div>

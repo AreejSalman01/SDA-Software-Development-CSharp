@@ -124,7 +124,7 @@ export default function ProductsDashboard(
               <TableCell>Name</TableCell>
               <TableCell>Brand</TableCell>
               <TableCell>Price&nbsp;(SAR)</TableCell>
-              <TableCell>Strock Quanitity</TableCell>
+              <TableCell>Stock Quanitity</TableCell>
               <TableCell></TableCell>
               <TableCell></TableCell>
             </TableRow>

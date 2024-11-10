@@ -14,8 +14,14 @@ import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 
 import "./NavBar.css";
 import logo from "../../Images/logo.png";
-
+import user from "../../Images/user.png";
+import box from "../../Images/box.png";
+import logout from "../../Images/logout.png";
 export default function NavBar({ isAuthenticate, userProfile }) {
+  function toggleMenu() {
+    let subMenu = document.getElementById("subMen");
+    subMenu.classList.toggle("open-menu");
+  }
   // const theme = createTheme({
   //   palette: {
   //     primary: {
@@ -132,7 +138,37 @@ export default function NavBar({ isAuthenticate, userProfile }) {
                 Welcome {userProfile.firstName}
               </Button>
             </Link>
+            // <div>
+            //   <Button onClick={toggleMenu()}>Welcome</Button>
+            //   <div className="sub-menu-wrap" id="subMen">
+            //     <div className="sub-menu">
+            //       <div className="user-info">
+            //         <h2></h2>
+            //       </div>
+            //       <hr />
+
+            //       <Link className="sub-menu-link">
+            //         <img src={user} />
+            //         <p>Edit Profile</p>
+            //         <span> GO </span>
+            //       </Link>
+
+            //       <Link className="sub-menu-link">
+            //         <img src={box} />
+            //         <p>Orders</p>
+            //         <span> GO </span>
+            //       </Link>
+
+            //       <Link className="sub-menu-link">
+            //         <img src={logout} />
+            //         <p>Logout</p>
+            //         <span> 3 </span>
+            //       </Link>
+            //     </div>
+            //   </div>
+            // </div>
           ) : (
+            
             <Link to="/login">
               <Button
                 variant="outlined"
