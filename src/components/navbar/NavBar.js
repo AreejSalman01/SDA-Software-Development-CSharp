@@ -13,7 +13,7 @@ import ShoppingCartTwoToneIcon from "@mui/icons-material/ShoppingCartTwoTone";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 
 import "./NavBar.css";
-import logo from "../../Images/logo.png";
+import logo from "../../Images/ismart.png";
 import user from "../../Images/user.png";
 import box from "../../Images/box.png";
 import logout from "../../Images/logout.png";
@@ -72,10 +72,10 @@ export default function NavBar({ isAuthenticate, userProfile }) {
     //   <Link to="/login">Login</Link>
     // </div>
     <Navbar
-      style={{ backgroundColor: "#A5B68D" }}
+      style={{ backgroundColor: "#fff" }}
       // bg="dark"
       // variant="dark"
-      className="rounded-pill m-1"
+      className=" navbar navbar-expand-lg navbar-light bg-light border-bottom"
     >
       <Container>
         <Nav className="ml-auto">
@@ -90,6 +90,9 @@ export default function NavBar({ isAuthenticate, userProfile }) {
               <Nav.Link href="/wishlist">Wish List</Nav.Link>
             </div>
           )}
+          <div>
+            <Nav.Link href="/aboutUs">About Us</Nav.Link>
+          </div>
         </Nav>
         <Navbar.Brand href="/">
           <Image
@@ -128,9 +131,10 @@ export default function NavBar({ isAuthenticate, userProfile }) {
               <Button
                 variant="outlined"
                 style={{
-                  backgroundColor: "#EDE8DC",
+                  border: 0,
+                  backgroundColor: "#000B58",
                   borderRadius: 50,
-                  color: "black",
+                  color: "#fff",
                   // width: 90,
                   marginLeft: 15,
                 }}
@@ -138,6 +142,7 @@ export default function NavBar({ isAuthenticate, userProfile }) {
                 Welcome {userProfile.firstName}
               </Button>
             </Link>
+          ) : (
             // <div>
             //   <Button onClick={toggleMenu()}>Welcome</Button>
             //   <div className="sub-menu-wrap" id="subMen">
@@ -167,15 +172,14 @@ export default function NavBar({ isAuthenticate, userProfile }) {
             //     </div>
             //   </div>
             // </div>
-          ) : (
-            
             <Link to="/login">
               <Button
                 variant="outlined"
                 style={{
-                  backgroundColor: "#EDE8DC",
+                  border: 0,
+                  backgroundColor: "#000B58",
                   borderRadius: 50,
-                  color: "black",
+                  color: "#fff",
                   width: 90,
                   marginLeft: 15,
                 }}

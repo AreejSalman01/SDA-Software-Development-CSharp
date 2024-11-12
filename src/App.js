@@ -25,12 +25,18 @@ import { Snackbar } from "@mui/material";
 import Alert from "@mui/material/Alert";
 import EditProductPage from "./pages/EditProductPage";
 import CartPage from "./pages/CartPage";
+import AboutUsPage from "./pages/AboutUsPage";
 
 function App() {
   // const [productResponse, setProductRespons] = useState({
   //   products: [],
   //   totalCount: 0,
   // });
+
+  const getLocalCart = () => {
+    const storedCart = localStorage.getItem("cart"); //storedWishList is string
+    return storedCart ? JSON.parse(storedCart) : [];
+  };
   const [page, setPage] = useState(1);
   const [productList, setProductList] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
@@ -38,7 +44,7 @@ function App() {
   const [maxPrice, setMaxPrice] = useState(10000);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [cartList, setCartList] = useState([]);
+  const [cartList, setCartList] = useState(getLocalCart());
   // const [allProductsCount, setAllProductsCount] = useState(0);
   const [partialProductCount, setpartialProductCount] = useState(0);
 
@@ -157,7 +163,9 @@ function App() {
         },
         {
           path: "/products/:productId",
-          element: <ProductDetailPage />,
+          element: (
+            <ProductDetailPage cartList={cartList} setCartList={setCartList} />
+          ),
         },
         {
           path: "/wishList",
@@ -255,7 +263,10 @@ function App() {
             />
           ),
         },
-
+        {
+          path: "/aboutUs",
+          element: <AboutUsPage />,
+        },
         {
           path: "*",
           element: <NotFoundPage />,

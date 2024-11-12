@@ -4,6 +4,7 @@ import CircularProgress from "@mui/material/CircularProgress";
 import ProductsPagination from "./ProductsPagination";
 import OneProduct from "./OneProduct";
 import "./Products.css";
+import { Backdrop } from "@mui/material";
 
 export default function Products({
   loading,
@@ -20,6 +21,14 @@ export default function Products({
     return (
       <div className="load">
         <CircularProgress disableShrink />
+
+        {/* <Backdrop
+          sx={(theme) => ({ color: "#fff", zIndex: theme.zIndex.drawer + 1 })}
+          open={true}
+          // onClick={handleClose}
+        >
+          <CircularProgress color="inherit" />
+        </Backdrop> */}
       </div>
     );
   }
@@ -29,8 +38,8 @@ export default function Products({
   }
 
   return (
-    <div>
-      <div className="products">
+    <div className="products">
+      <div className="row">
         {productList.map((p) => {
           return (
             <OneProduct

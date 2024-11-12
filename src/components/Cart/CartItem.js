@@ -1,6 +1,11 @@
 import { Button } from "@mui/material";
 import React from "react";
+import ControlPointOutlinedIcon from "@mui/icons-material/ControlPointOutlined";
+import RemoveCircleOutlineIcon from "@mui/icons-material/RemoveCircleOutline";
+import IconButton from "@mui/material/IconButton";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 
+import "./Cart.css";
 export default function CartItem({ cart, cartList, setCartList }) {
   function increaseProductQuantity(id) {
     const newCartList = cartList.map((item) => {
@@ -10,6 +15,7 @@ export default function CartItem({ cart, cartList, setCartList }) {
       return item;
     });
     setCartList(newCartList);
+    localStorage.setItem("cart", JSON.stringify(newCartList));
   }
 
   function decreaseQuantity(id) {
@@ -22,21 +28,44 @@ export default function CartItem({ cart, cartList, setCartList }) {
       return item;
     });
     setCartList(newCartList);
+    localStorage.setItem("cart", JSON.stringify(newCartList));
   }
 
   function removeCartItem(id) {
-    setCartList(cartList.filter((item) => item.productId !== id));
+    const newCartList = cartList.filter((item) => item.productId !== id);
+    // setCartList(cartList.filter((item) => item.productId !== id));
+    setCartList(newCartList);
+    localStorage.setItem("cart", JSON.stringify(newCartList));
   }
 
   return (
-    <div>
+    <div className="cartItem">
       <img src={cart.imageUrl} />
-      <p>{cart.productName}</p>
-      <p>{cart.price}</p>
-      <Button onClick={() => decreaseQuantity(cart.productId)}>-</Button>
-      <p>Quantity {cart.quantity}</p>
-      <Button onClick={() => increaseProductQuantity(cart.productId)}>+</Button>
-      <Button onClick={() => removeCartItem(cart.productId)}>Remove</Button>
+      <div className="description">
+        <h3>{cart.productName}</h3>
+        <h4>{cart.price}&nbsp;(SAR)</h4>
+        <div className="countHandler">
+          <IconButton onClick={() => decreaseQuantity(cart.productId)}>
+            <RemoveCircleOutlineIcon fontSize="small" />
+          </IconButton>
+          <IconButton>{cart.quantity}</IconButton>
+          <IconButton onClick={() => increaseProductQuantity(cart.productId)}>
+            <ControlPointOutlinedIcon fontSize="small" />
+          </IconButton>
+        </div>
+        <div className="action-btn">
+          <Button
+            style={{ fontSize: "small" }}
+            variant="contained"
+            onClick={() => removeCartItem(cart.productId)}
+          >
+            Remove
+          </Button>
+          <Button style={{ fontSize: "small" }} variant="contained">
+            Move to Wish List
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }

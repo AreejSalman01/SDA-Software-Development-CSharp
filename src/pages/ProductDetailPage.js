@@ -5,7 +5,7 @@ import CircularProgress from "@mui/material/CircularProgress";
 
 import ProductDetail from "../components/productDetail/ProductDetail";
 
-export default function ProductDetailPage() {
+export default function ProductDetailPage({ cartList, setCartList }) {
   const { productId } = useParams();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -41,7 +41,11 @@ export default function ProductDetailPage() {
   }
   return (
     <div>
-      <ProductDetail product={product} />
+      <ProductDetail
+        product={product}
+        cartList={cartList}
+        setCartList={setCartList}
+      />
     </div>
   );
 }

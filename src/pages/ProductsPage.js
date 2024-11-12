@@ -3,6 +3,7 @@ import React from "react";
 import Products from "../components/products/Products";
 import SearchBar from "../components/searchBar/SearchBar";
 import PriceRange from "../components/products/PriceRange";
+import "./ProductsPage.css"
 export default function ProductPage({
   loading,
   error,
@@ -19,8 +20,10 @@ export default function ProductPage({
 }) {
   return (
     <div>
-      <SearchBar setSearchTerm={setSearchTerm} />
-      <PriceRange setMinPrice={setMinPrice} setMaxPrice={setMaxPrice} />
+      <div className="search-utils">
+        <SearchBar setSearchTerm={setSearchTerm} />
+        <PriceRange setMinPrice={setMinPrice} setMaxPrice={setMaxPrice} />
+      </div>
       <Products
         loading={loading}
         error={error}

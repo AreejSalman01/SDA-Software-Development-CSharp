@@ -1,0 +1,21 @@
+.detail-section {
+    display: flex;
+    align-items: center;
+}
+
+.image-detail {
+    width: 600px;
+    width: 500px;
+    border-radius: 15px;
+    margin-top: 5%;
+    margin-left: 10%;
+    margin-right: 10%;
+    box-shadow: 0 8px 10px 2px #cdcdcd;
+}
+
+.image-detail img {
+    width: 500px;
+    height: 400px;
+}
+
+.product-spacifications {}

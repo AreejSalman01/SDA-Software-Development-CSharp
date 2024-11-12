@@ -12,6 +12,7 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import { Button, CircularProgress } from "@mui/material";
 import axios, { Axios } from "axios";
+import Popper from "@mui/material/Popper";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
@@ -21,6 +22,11 @@ import Paper from "@mui/material/Paper";
 import Draggable from "react-draggable";
 import ProductForm from "./ProductForm";
 import { Link } from "react-router-dom";
+import MenuItem from "@mui/material/MenuItem";
+import FormControl from "@mui/material/FormControl";
+import Select from "@mui/material/Select";
+import InputLabel from "@mui/material/InputLabel";
+
 export default function OrdersRow({ row }) {
   const [open, setOpen] = useState(false);
   const [customerName, setCustomerName] = useState("");
@@ -47,13 +53,23 @@ export default function OrdersRow({ row }) {
         console.log(error);
       });
   }
-  const handleClickOpen = () => {
+
+  //Popper MUI
+  const [anchorEl, setAnchorEl] = React.useState(null);
+
+  const handleClickOpen = (event) => {
     // Updata Status here
+    setAnchorEl(anchorEl ? null : event.currentTarget);
   };
+
+  const openPopper = Boolean(anchorEl);
+  const id = openPopper ? "simple-popper" : undefined;
 
   useEffect(() => {
     getUserInfo();
   }, []);
+
+  function onStatusChangeHandle(){}
 
   if (loading) {
     return (
@@ -88,14 +104,32 @@ export default function OrdersRow({ row }) {
         <TableCell>{row.totalAmount}</TableCell>
         <TableCell>{row.status}</TableCell>
         <TableCell>
-          <Button
-            onClick={() => {
-              handleClickOpen();
-            }}
-          >
+          <Button aria-describedby={id} onClick={handleClickOpen}>
             {/* ; DeleteProduct(row.productId); */}
             Update Status
           </Button>
+
+          <Popper id={id} open={openPopper} anchorEl={anchorEl}>
+            <Box sx={{ border: 1, p: 1, bgcolor: "background.paper" }}>
+              <FormControl labelId="formcontrol" sx={{ m: 1, width: "220px" }}>
+                <InputLabel id="demo-simple-select-label">
+                  Order Status
+                </InputLabel>
+                <Select
+                  labelId="demo-simple-select-label"
+                  name="operatingSystem"
+                  // value={productInfo.operatingSystem}
+                  label="Order Status"
+                  onChange={onStatusChangeHandle}
+                >
+                  <MenuItem value="Pending">Pending</MenuItem>
+                  <MenuItem value="Shipped">Shipped</MenuItem>
+                  <MenuItem value="Completed">Completed</MenuItem>
+                  {/* <MenuItem value="Other">Other</MenuItem> */}
+                </Select>
+              </FormControl>
+            </Box>
+          </Popper>
         </TableCell>
         {/* <Dialog
           open={openConfirmDialog}

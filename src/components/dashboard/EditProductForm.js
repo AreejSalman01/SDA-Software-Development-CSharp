@@ -14,12 +14,22 @@ import { useNavigate } from "react-router-dom";
 
 export default function ({ product }) {
   //   console.log(product);
-  const [productInfo, setProductInfo] = useState({});
+  const [productInfo, setProductInfo] = useState({
+    //     productName: null,
+    //     price: null,
+    //     stockQuantity: null,
+    // imageUrl: null,
+    // storageCapacity: null,
+    // color: null,
+    // network: null,
+    // screenSize: null,
+    // operatingSystem: null
+  });
   const navigator = useNavigate();
 
   function onChangeHandle(event) {
     console.log(event.target.value);
-    if (event.target.value == "")
+    if (event.target.value === "")
       setProductInfo({ ...productInfo, [event.target.name]: null });
     else
       setProductInfo({
@@ -93,7 +103,7 @@ export default function ({ product }) {
   }
 
   return (
-    <div>
+    <div style={{ marginTop: "5%" }}>
       <p>
         <div className="popup-inner">
           <h2>{product.productName}</h2>
@@ -115,7 +125,7 @@ export default function ({ product }) {
             }}
             type="number"
             variant="outlined"
-            name="Price"
+            name="price"
             label="Product Price"
             sx={{ m: 1, width: "220px" }}
             onChange={onChangeHandle}

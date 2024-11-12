@@ -1,0 +1,22 @@
+.footer {
+    background-color: #fff;
+    margin-top: 5%;
+    color: black;
+    padding-bottom: 1%;
+}
+
+.line {
+    width: 95%;
+    margin: auto;
+}
+
+.links {
+    display: flex;
+    justify-content: space-around;
+}
+
+.important-pages {
+    font-style: none;
+    display: flex;
+    flex-direction: column;
+}

@@ -1,20 +1,23 @@
 import React from "react";
-
-import emptyBox from "../../Images/EmptyBox.png";
 import { Button } from "@mui/material";
 import { Link, useNavigate } from "react-router-dom";
 import CartItem from "./CartItem";
 import axios from "axios";
+import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
+
+import "./Cart.css";
+import emptyBox from "../../Images/EmptyBox.png";
+
 export default function CartList({ cartList, setCartList }) {
   const navigate = useNavigate();
 
   if (cartList.length === 0)
     return (
-      <div>
+      <div className="empty-cart">
         <h1>No Items Found!</h1>
         <img src={emptyBox} style={{ height: 200, width: 200 }} />
         <Link to="/products">
-          <Button>SHOP NOW</Button>
+          <Button variant="contained">SHOP NOW</Button>
         </Link>
       </div>
     );
@@ -43,6 +46,7 @@ export default function CartList({ cartList, setCartList }) {
           alert("Order added");
           navigate("/");
           setCartList([]);
+          localStorage.removeItem("cart");
         }
       })
       .catch(
@@ -53,22 +57,33 @@ export default function CartList({ cartList, setCartList }) {
       );
   }
   return (
-    <div>
+    <div className="cart">
       {/* disply, with three buttons and functionalities */}
-      {cartList.map((item) => {
-        return (
-          <CartItem
-            cart={item}
-            key={item.productId}
-            cartList={cartList}
-            setCartList={setCartList}
-          />
-        );
-      })}
+      <div className="title">
+        <p>
+          <span>
+            <ShoppingCartOutlinedIcon />
+          </span>
+          &nbsp;Shopping Cart
+        </p>
+      </div>
+      <div className="cartItems">
+        {cartList.map((item) => {
+          return (
+            <CartItem
+              cart={item}
+              key={item.productId}
+              cartList={cartList}
+              setCartList={setCartList}
+            />
+          );
+        })}
+      </div>
+      <div className="checkout">
+        <p>Total Amount: {totalPrice}&nbsp;(SAR)</p>
 
-      <p>Total Amount: {totalPrice}</p>
-
-      <Button onClick={checkout}>Checkout</Button>
+        <Button onClick={checkout} variant="contained">Checkout</Button>
+      </div>
     </div>
   );
 }
