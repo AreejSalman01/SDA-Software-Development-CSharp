@@ -181,7 +181,7 @@ export default function EditPrfile({ userProfile, setUserProfile }) {
         <Alert
           onClose={handleClose}
           severity={severity}
-          variant="filled"
+          variant="outlined"
           sx={{ width: "100%" }}
         >
           {snackBarMsg}

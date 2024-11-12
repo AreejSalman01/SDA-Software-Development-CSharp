@@ -18,9 +18,15 @@
 }
 
 .home {
-    background-color: #000B58;
+    /* background-color: #000B58; */
     color: #ffffff;
     border-radius: 50px;
+}
+
+.dropDownImg{
+    height: 15px;
+    width: 15px;
+    margin-right: 6px;
 }
 
 .sub-menu-wrap {

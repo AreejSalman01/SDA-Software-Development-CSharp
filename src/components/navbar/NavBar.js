@@ -11,13 +11,15 @@ import LocalMallIcon from "@mui/icons-material/LocalMall";
 import { pink } from "@mui/material/colors";
 import ShoppingCartTwoToneIcon from "@mui/icons-material/ShoppingCartTwoTone";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
+import NavDropdown from "react-bootstrap/NavDropdown";
+import PersonIcon from "@mui/icons-material/Person";
 
 import "./NavBar.css";
 import logo from "../../Images/ismart.png";
 import user from "../../Images/user.png";
 import box from "../../Images/box.png";
 import logout from "../../Images/logout.png";
-export default function NavBar({ isAuthenticate, userProfile }) {
+export default function NavBar({ isAuthenticate, userProfile, LogOutHandler }) {
   function toggleMenu() {
     let subMenu = document.getElementById("subMen");
     subMenu.classList.toggle("open-menu");
@@ -97,7 +99,7 @@ export default function NavBar({ isAuthenticate, userProfile }) {
         <Navbar.Brand href="/">
           <Image
             src={logo}
-            width="80"
+            width="70"
             height="80"
             className="d-inline-block align-top"
             alt="Logo"
@@ -119,7 +121,6 @@ export default function NavBar({ isAuthenticate, userProfile }) {
           {isAuthenticate && userProfile.role === "Admin" ? (
             <Nav.Link href="/dashboard">Dashboard</Nav.Link>
           ) : (
-            // <ShoppingCartOutlinedIcon sx={{ fontSize: 30 }} />
             <BottomNavigationAction
               LinkComponent={Link}
               to="/cart"
@@ -127,51 +128,47 @@ export default function NavBar({ isAuthenticate, userProfile }) {
             />
           )}
           {isAuthenticate ? (
-            <Link to="/profile">
-              <Button
-                variant="outlined"
-                style={{
-                  border: 0,
-                  backgroundColor: "#000B58",
-                  borderRadius: 50,
-                  color: "#fff",
-                  // width: 90,
-                  marginLeft: 15,
-                }}
+            // <Link to="/profile">
+            //   <Button
+            //     variant="outlined"
+            //     style={{
+            //       border: 0,
+            //       backgroundColor: "#000B58",
+            //       borderRadius: 50,
+            //       color: "#fff",
+            //       marginLeft: 15,
+            //     }}
+            //   >
+            //     Welcome {userProfile.firstName}
+            //   </Button>
+            // </Link>
+            <Button
+              variant="outlined"
+              style={{
+                border: 0,
+                // backgroundColor: "#000B58",
+                borderRadius: 50,
+                color: "#fff",
+                marginLeft: 15,
+              }}
+            >
+              <NavDropdown
+                style={{ color: "#fff" }}
+                title={` Welcome ${userProfile.firstName}`}
+                id="basic-nav-dropdown"
               >
-                Welcome {userProfile.firstName}
-              </Button>
-            </Link>
+                <NavDropdown.Item href="/profile">
+                  <img src={user} className="dropDownImg" />
+                  Profile
+                </NavDropdown.Item>
+                <NavDropdown.Divider />
+                <NavDropdown.Item href="#action/3.4" onClick={LogOutHandler}>
+                  <img src={logout} className="dropDownImg" />
+                  Log Out
+                </NavDropdown.Item>
+              </NavDropdown>
+            </Button>
           ) : (
-            // <div>
-            //   <Button onClick={toggleMenu()}>Welcome</Button>
-            //   <div className="sub-menu-wrap" id="subMen">
-            //     <div className="sub-menu">
-            //       <div className="user-info">
-            //         <h2></h2>
-            //       </div>
-            //       <hr />
-
-            //       <Link className="sub-menu-link">
-            //         <img src={user} />
-            //         <p>Edit Profile</p>
-            //         <span> GO </span>
-            //       </Link>
-
-            //       <Link className="sub-menu-link">
-            //         <img src={box} />
-            //         <p>Orders</p>
-            //         <span> GO </span>
-            //       </Link>
-
-            //       <Link className="sub-menu-link">
-            //         <img src={logout} />
-            //         <p>Logout</p>
-            //         <span> 3 </span>
-            //       </Link>
-            //     </div>
-            //   </div>
-            // </div>
             <Link to="/login">
               <Button
                 variant="outlined"

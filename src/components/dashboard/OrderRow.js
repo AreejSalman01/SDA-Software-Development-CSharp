@@ -26,6 +26,7 @@ import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
 import InputLabel from "@mui/material/InputLabel";
+import { ClickAwayListener } from "@mui/base/ClickAwayListener";
 
 export default function OrdersRow({ row }) {
   const [open, setOpen] = useState(false);
@@ -65,11 +66,32 @@ export default function OrdersRow({ row }) {
   const openPopper = Boolean(anchorEl);
   const id = openPopper ? "simple-popper" : undefined;
 
+  const [openDropDownMenu, setOpenDropDownMenu] = React.useState(false);
+
+  const handleClickUpsateStatus = () => {
+    setOpenDropDownMenu((prev) => !prev);
+  };
+
+  const handleClickAway = () => {
+    setOpenDropDownMenu(false);
+  };
+
+  const styles = {
+    position: "absolute",
+    top: 28,
+    right: 0,
+    left: 0,
+    zIndex: 1,
+    border: "1px solid",
+    p: 1,
+    bgcolor: "background.paper",
+  };
+
   useEffect(() => {
     getUserInfo();
   }, []);
 
-  function onStatusChangeHandle(){}
+  function onStatusChangeHandle() {}
 
   if (loading) {
     return (
@@ -104,33 +126,79 @@ export default function OrdersRow({ row }) {
         <TableCell>{row.totalAmount}</TableCell>
         <TableCell>{row.status}</TableCell>
         <TableCell>
-          <Button aria-describedby={id} onClick={handleClickOpen}>
-            {/* ; DeleteProduct(row.productId); */}
-            Update Status
-          </Button>
 
-          <Popper id={id} open={openPopper} anchorEl={anchorEl}>
-            <Box sx={{ border: 1, p: 1, bgcolor: "background.paper" }}>
-              <FormControl labelId="formcontrol" sx={{ m: 1, width: "220px" }}>
-                <InputLabel id="demo-simple-select-label">
-                  Order Status
-                </InputLabel>
-                <Select
-                  labelId="demo-simple-select-label"
-                  name="operatingSystem"
-                  // value={productInfo.operatingSystem}
-                  label="Order Status"
-                  onChange={onStatusChangeHandle}
+
+
+
+          
+          {/* <Button aria-describedby={id} onClick={handleClickOpen}> */}
+          {/* ; DeleteProduct(row.productId); */}
+          {/* Update Status */}
+          {/* </Button> */}
+          {/* <Popper id={id} open={openPopper} anchorEl={anchorEl}>
+              <Box sx={{ border: 1, p: 1, bgcolor: "background.paper" }}>
+                <FormControl
+                  labelId="formcontrol"
+                  sx={{ m: 1, width: "220px" }}
                 >
-                  <MenuItem value="Pending">Pending</MenuItem>
-                  <MenuItem value="Shipped">Shipped</MenuItem>
-                  <MenuItem value="Completed">Completed</MenuItem>
-                  {/* <MenuItem value="Other">Other</MenuItem> */}
-                </Select>
-              </FormControl>
+                  <InputLabel id="demo-simple-select-label">
+                    Order Status
+                  </InputLabel>
+                  <Select
+                    labelId="demo-simple-select-label"
+                    name="operatingSystem"
+                    // value={productInfo.operatingSystem}
+                    label="Order Status"
+                    onChange={onStatusChangeHandle}
+                  >
+                    <MenuItem value="Pending">Pending</MenuItem>
+                    <MenuItem value="Shipped">Shipped</MenuItem>
+                    <MenuItem value="Completed">Completed</MenuItem>
+                    {/* <MenuItem value="Other">Other</MenuItem> */}
+          {/* </Select>
+                </FormControl>
+                <Button variant="contaained">Update</Button>
+              </Box>
+            </Popper> */}
+          {/* <ClickAwayListener onClickAway={handleClickAway}>
+            <Box sx={{ position: "relative" }}>
+              <Button
+                variant="outlined"
+                type="button"
+                onClick={handleClickUpsateStatus}
+              >
+                Update Status
+              </Button>
+              {openDropDownMenu ? (
+                <Box sx={styles}>
+                  <Box sx={{ border: 1, p: 1, bgcolor: "background.paper" }}>
+                    <FormControl
+                      labelId="formcontrol"
+                      sx={{ m: 1, width: "220px" }}
+                    >
+                      <InputLabel id="demo-simple-select-label">
+                        Order Status
+                      </InputLabel>
+                      <Select
+                        labelId="demo-simple-select-label"
+                        name="operatingSystem"
+                        // value={productInfo.operatingSystem}
+                        label="Order Status"
+                        onChange={onStatusChangeHandle}
+                      >
+                        <MenuItem value="Pending">Pending</MenuItem>
+                        <MenuItem value="Shipped">Shipped</MenuItem>
+                        <MenuItem value="Completed">Completed</MenuItem>
+                      </Select>
+                    </FormControl>
+                    <Button variant="contaained">Update</Button>
+                  </Box>
+                </Box>
+              ) : null}
             </Box>
-          </Popper>
+          </ClickAwayListener> */}
         </TableCell>
+
         {/* <Dialog
           open={openConfirmDialog}
           onClose={handleClose}

@@ -4,7 +4,7 @@ import { HeadsetSharp } from "@mui/icons-material";
 import { CircularProgress } from "@mui/material";
 
 import OrderItem from "./OrderItem";
-
+import "./UserProfile.css"
 export default function UserOrders({ userProfile }) {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -51,8 +51,8 @@ export default function UserOrders({ userProfile }) {
   if (orders.length === 0) return <div>No History found</div>;
 
   return (
-    <div>
-      <h1>Orders</h1>
+    <div className="user-orders">
+      <h3 style={{marginBottom: '30px'}}>Orders History</h3>
       <div>
         {orders.map((order) => {
           return <OrderItem key={order.orderId} order={order}/>;

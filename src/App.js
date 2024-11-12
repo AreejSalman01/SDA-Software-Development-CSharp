@@ -116,6 +116,13 @@ function App() {
     getUserData();
   }, []);
 
+    function LogOutHandler() {
+      localStorage.removeItem("token");
+      setUserProfile(null);
+      // navigate("/");
+    }
+
+
   let isAuthenticate = userProfile ? true : false;
 
   const [snackBarMessage, setSnackBarMessage] = useState("");
@@ -135,7 +142,11 @@ function App() {
     {
       path: "/",
       element: (
-        <Layout isAuthenticate={isAuthenticate} userProfile={userProfile} />
+        <Layout
+          isAuthenticate={isAuthenticate}
+          userProfile={userProfile}
+          LogOutHandler={LogOutHandler}
+        />
       ),
       children: [
         {
@@ -198,6 +209,7 @@ function App() {
                 <UserProfile
                   userProfile={userProfile}
                   setUserProfile={setUserProfile}
+                  LogOutHandler={LogOutHandler}
                 />
               }
             />
