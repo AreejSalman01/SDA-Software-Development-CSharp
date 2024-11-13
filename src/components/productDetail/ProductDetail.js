@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -6,10 +6,25 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
+import FavoriteTwoToneIcon from "@mui/icons-material/FavoriteTwoTone";
+import { IconButton } from "@mui/material";
 
 import "./ProductDetail.css";
 import { Button } from "@mui/material";
-export default function ProductDetail({ product, cartList, setCartList }) {
+import { Tune } from "@mui/icons-material";
+export default function ProductDetail({
+  product,
+  cartList,
+  setCartList,
+  wishList,
+  setWishList,
+  setBarOpen,
+  setSnackBarMessage,
+  setSseverity,
+}) {
+  const [isFavorited, setIsFavorited] = useState(
+    wishList.some((item) => item.productId === product.productId)
+  );
   function addToCart(product) {
     const isIncluded = cartList.some(
       (item) => item.productId === product.productId
@@ -17,9 +32,30 @@ export default function ProductDetail({ product, cartList, setCartList }) {
     if (!isIncluded) {
       const newCartList = [...cartList, { ...product, quantity: 1 }];
       setCartList(newCartList);
+      setBarOpen(true);
+      setSnackBarMessage(`${product.productName} Added to the cart`);
+      setSseverity("success");
       localStorage.setItem("cart", JSON.stringify(newCartList));
     }
   }
+
+  function AddToWishList(product) {
+    if (!wishList.some((item) => item.productId === product.productId)) {
+      const newWishList = [...wishList, product];
+      setWishList(newWishList);
+      localStorage.setItem("wishlist", JSON.stringify(newWishList));
+      setIsFavorited(true);
+    } else {
+      const newWishList = wishList.filter(
+        (item) => item.productId !== product.productId
+      );
+      setWishList(newWishList);
+      localStorage.setItem("wishlist", JSON.stringify(newWishList));
+      setIsFavorited(false);
+    }
+    // console.log(wishList);
+  }
+
   console.log(product);
   return (
     <div>
@@ -30,10 +66,31 @@ export default function ProductDetail({ product, cartList, setCartList }) {
         <div className="product-spacifications">
           <h3>{product.productName}</h3>
           <h4 style={{ color: "#000B58" }}>{product.price}</h4>
-          <Button variant="contained" onClick={() => addToCart(product)}>
+          <Button
+            variant="contained"
+            onClick={() => addToCart(product)}
+            style={{
+              borderRadius: 20,
+              backgroundColor: "#000B58",
+              margin: "3px",
+            }}
+          >
             Add to Cart
           </Button>
-          <Button variant="contained">Add to Favorite</Button>
+          {/* <Button
+            variant="contained"
+            onClick={() => AddToWishList(product)}
+            style={{ borderRadius: 10, backgroundColor: "#000B58" }}
+          >
+            Add to Favorite
+          </Button> */}
+
+          <IconButton onClick={() => AddToWishList(product)}>
+            <FavoriteTwoToneIcon
+              fontSize="large"
+              sx={{ color: isFavorited ? "red" : "black" }}
+            />
+          </IconButton>
         </div>
       </div>
       <div>
@@ -42,7 +99,7 @@ export default function ProductDetail({ product, cartList, setCartList }) {
             sx={{ maxWidth: 466, marginLeft: "10%", marginTop: "5%" }}
             aria-label="simple table"
           >
-            <h1 style={{ width: "200%" }}>Product Spacification</h1>
+            <h1 style={{ width: "200%" }}>Product Information</h1>
             <TableBody>
               <TableRow
                 sx={{ "&:last-child td, &:last-child th": { border: 0 } }}

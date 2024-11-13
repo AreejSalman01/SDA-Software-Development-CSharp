@@ -106,7 +106,7 @@ export default function ({ product }) {
     <div style={{ marginTop: "5%" }}>
       <p>
         <div className="popup-inner">
-          <h2>{product.productName}</h2>
+          <h3>{product.productName}</h3>
           <TextField
             variant="outlined"
             name="ProductName"
@@ -244,10 +244,23 @@ export default function ({ product }) {
               })}
             </Select>
           </FormControl>
+          <br />
 
-          <Button onClick={editHandler}>Save</Button>
           {/* <button type="submit">Login</button> */}
           {/* <button onClick={props.toggle}>Close</button> */}
+          <div className="add-btn">
+            <Button
+              style={{
+                borderRadius: 30,
+                backgroundColor: "#000B58",
+                color: "white",
+              }}
+              variant="contained"
+              onClick={editHandler}
+            >
+              Save
+            </Button>
+          </div>
         </div>
       </p>
     </div>

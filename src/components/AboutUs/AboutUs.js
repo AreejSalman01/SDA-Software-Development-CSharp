@@ -1,8 +1,9 @@
 import React from 'react'
 
+import "./AboutUs.css"
 export default function AboutUs() {
   return (
-    <div>
+    <div className='about'>
       <h1>About Us</h1>
       <p>
         Welcome to <span style={{ fontWeight: "900" }}>iSmart</span>, Saudi

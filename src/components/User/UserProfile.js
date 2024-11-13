@@ -12,6 +12,7 @@ import EditPrfile from "./EditProfile";
 import UserOrders from "./UserOrders";
 import logout from "../../Images/logout.png";
 import { WidthFull } from "@mui/icons-material";
+import { useNavigate } from "react-router-dom";
 
 export default function UserProfile({
   userProfile,
@@ -20,6 +21,8 @@ export default function UserProfile({
 }) {
   const [editVisibility, setEditVisibility] = useState(false);
   const [ordersVisibility, setOrdersVisibility] = useState(false);
+  const navigate = useNavigate();
+
   // const navigate = useNavigate();
 
   function handleOnClickEdit() {
@@ -121,6 +124,7 @@ export default function UserProfile({
               <Tab
                 label="Log Out"
                 value="3"
+                onClick={LogOutHandler}
                 icon={<LogoutIcon />}
                 sx={{ fontSize: 15 }}
               />
@@ -139,7 +143,7 @@ export default function UserProfile({
               <UserOrders userProfile={userProfile} />
             </div>
           </TabPanel>
-          <TabPanel value="3">Item Three</TabPanel>
+          <TabPanel value="3"></TabPanel>
         </TabContext>
       </Box>
     </div>

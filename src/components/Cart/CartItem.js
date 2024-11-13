@@ -55,15 +55,15 @@ export default function CartItem({ cart, cartList, setCartList }) {
         </div>
         <div className="action-btn">
           <Button
-            style={{ fontSize: "small" }}
             variant="contained"
             onClick={() => removeCartItem(cart.productId)}
+            style={{ borderRadius: 20, backgroundColor: "#000B58" ,fontSize: "small" }}
           >
             Remove
           </Button>
-          <Button style={{ fontSize: "small" }} variant="contained">
+          {/* <Button style={{ fontSize: "small" }} variant="contained">
             Move to Wish List
-          </Button>
+          </Button> */}
         </div>
       </div>
     </div>

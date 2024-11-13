@@ -13,24 +13,13 @@ import ShoppingCartTwoToneIcon from "@mui/icons-material/ShoppingCartTwoTone";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import NavDropdown from "react-bootstrap/NavDropdown";
 import PersonIcon from "@mui/icons-material/Person";
+import Badge from "@mui/material/Badge";
 
 import "./NavBar.css";
 import logo from "../../Images/ismart.png";
 import user from "../../Images/user.png";
-import box from "../../Images/box.png";
 import logout from "../../Images/logout.png";
 export default function NavBar({ isAuthenticate, userProfile, LogOutHandler }) {
-  function toggleMenu() {
-    let subMenu = document.getElementById("subMen");
-    subMenu.classList.toggle("open-menu");
-  }
-  // const theme = createTheme({
-  //   palette: {
-  //     primary: {
-  //       main: "#A5B68D",
-  //     }
-  //   }
-  // });
   const [value, setValue] = React.useState("home");
 
   const handleChange = (event, newValue) => {
@@ -38,62 +27,59 @@ export default function NavBar({ isAuthenticate, userProfile, LogOutHandler }) {
   };
 
   return (
-    // <div className="nav">
-    //   <img src={logo} alt="logo" className="logo" />
-    //   {/* <BottomNavigation
-    //     sx={{ width: 500, backgroundColor: "transparent" }}
-    //     value={value}
-    //     onChange={handleChange}
-    //   >
-    //     <BottomNavigationAction
-    //       LinkComponent={Link}
-    //       to="/"
-    //       label="Home"
-    //       value="home"
-    //       icon={<HomeIcon />}
-    //     />
-    //     <BottomNavigationAction
-    //       LinkComponent={Link}
-    //       to="/products"
-    //       label="Products"
-    //       value="products"
-    //       icon={<StoreIcon />}
-    //     />
-    //     <BottomNavigationAction
-    //       LinkComponent={Link}
-    //       to="/wishList"
-    //       label="Wishlist"
-    //       value="wishlist"
-    //       icon={<FavoriteIcon />}
-    //     />
-    //   </BottomNavigation> */}
-
-    //   <Link to="/">Home</Link>
-    //   <Link to="/products">Products</Link>
-    //   <Link to="/wishList">wishList</Link>
-    //   <Link to="/login">Login</Link>
-    // </div>
     <Navbar
       style={{ backgroundColor: "#fff" }}
-      // bg="dark"
-      // variant="dark"
       className=" navbar navbar-expand-lg navbar-light bg-light border-bottom"
     >
       <Container>
         <Nav className="ml-auto">
-          <div className="home">
-            <Nav.Link href="/">Home</Nav.Link>
+          <div className="home option">
+            <Nav.Link
+              style={{ color: "black" }}
+              onMouseOver={(e) => (e.target.style.color = "white")}
+              onMouseOut={(e) => (e.target.style.color = "black")}
+              href="/"
+            >
+              Home
+            </Nav.Link>
           </div>
-          {userProfile && userProfile.role === "Admin" ? (
-            ""
-          ) : (
-            <div style={{ display: "flex" }}>
-              <Nav.Link href="/products">Products</Nav.Link>
-              <Nav.Link href="/wishlist">Wish List</Nav.Link>
+
+          <div style={{ display: "flex" }}>
+            <div className="option">
+              <Nav.Link
+                style={{ color: "black" }}
+                onMouseOver={(e) => (e.target.style.color = "white")}
+                onMouseOut={(e) => (e.target.style.color = "black")}
+                href="/products"
+              >
+                Products
+              </Nav.Link>
             </div>
-          )}
-          <div>
-            <Nav.Link href="/aboutUs">About Us</Nav.Link>
+            {userProfile && userProfile.role === "Admin" ? (
+              ""
+            ) : (
+              <div className="option">
+                <Nav.Link
+                  style={{ color: "black" }}
+                  onMouseOver={(e) => (e.target.style.color = "white")}
+                  onMouseOut={(e) => (e.target.style.color = "black")}
+                  href="/wishlist"
+                >
+                  Wish List
+                </Nav.Link>
+              </div>
+            )}
+          </div>
+
+          <div className="option">
+            <Nav.Link
+              style={{ color: "black" }}
+              onMouseOver={(e) => (e.target.style.color = "white")}
+              onMouseOut={(e) => (e.target.style.color = "black")}
+              href="/aboutUs"
+            >
+              About Us
+            </Nav.Link>
           </div>
         </Nav>
         <Navbar.Brand href="/">
@@ -106,20 +92,17 @@ export default function NavBar({ isAuthenticate, userProfile, LogOutHandler }) {
           />
         </Navbar.Brand>
         <Nav className="ml-auto">
-          {/* <Nav.Link href="#">Articles</Nav.Link> */}
-          {/* <button
-            style={{
-              backgroundColor: "#A5B68D",
-              borderRadius: 50,
-              color: "black",
-            }}
-            class="btn btn-sm btn-outline-secondary"
-            type="button"
-          >
-            Main button
-          </button> */}
           {isAuthenticate && userProfile.role === "Admin" ? (
-            <Nav.Link href="/dashboard">Dashboard</Nav.Link>
+            <div className="option">
+              <Nav.Link
+                style={{ color: "black", marginTop: 5 }}
+                onMouseOver={(e) => (e.target.style.color = "white")}
+                onMouseOut={(e) => (e.target.style.color = "black")}
+                href="/dashboard"
+              >
+                Dashboard
+              </Nav.Link>
+            </div>
           ) : (
             <BottomNavigationAction
               LinkComponent={Link}
@@ -128,20 +111,6 @@ export default function NavBar({ isAuthenticate, userProfile, LogOutHandler }) {
             />
           )}
           {isAuthenticate ? (
-            // <Link to="/profile">
-            //   <Button
-            //     variant="outlined"
-            //     style={{
-            //       border: 0,
-            //       backgroundColor: "#000B58",
-            //       borderRadius: 50,
-            //       color: "#fff",
-            //       marginLeft: 15,
-            //     }}
-            //   >
-            //     Welcome {userProfile.firstName}
-            //   </Button>
-            // </Link>
             <Button
               variant="outlined"
               style={{

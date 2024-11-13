@@ -17,10 +17,17 @@ export default function SearchBar({ setSearchTerm }) {
         // variant="outlined"
         onChange={onChangeHandler}
         size="Normal"
+        sx={{
+          "& .MuiOutlinedInput-root": {
+            borderRadius: "80px",
+          },
+        }}
         slotProps={{
           input: {
             startAdornment: (
-              <InputAdornment position="start"><SearchIcon/></InputAdornment>
+              <InputAdornment position="start">
+                <SearchIcon />
+              </InputAdornment>
             ),
           },
         }}

@@ -14,7 +14,7 @@ import { TextField } from "@mui/material";
 
 import "./User.css";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function Register({ getUserData }) {
   const [address, setAddress] = useState(""); //for the checkbox
@@ -39,8 +39,12 @@ export default function Register({ getUserData }) {
   const loginUrl = "http://localhost:5053/api/v1/users/signIn";
 
   const [showPassword, setShowPassword] = React.useState(false);
+  const [showPasswordConfirm, setShowPasswordConfirm] = React.useState(false);
 
   const handleClickShowPassword = () => setShowPassword((show) => !show);
+
+  const handleClickShowPasswordConfirm = () =>
+    setShowPasswordConfirm((show) => !show);
 
   const handleMouseDownPassword = (event) => {
     event.preventDefault();
@@ -147,8 +151,10 @@ export default function Register({ getUserData }) {
             Email: userInformation.Email,
             Password: userInformation.Password,
           });
-          alert("Account created successfully");
         }
+      })
+      .then(() => {
+        alert("Account created successfully");
       })
       .catch((error) => {
         console.log(error);
@@ -188,7 +194,9 @@ export default function Register({ getUserData }) {
           localStorage.setItem("token", response.data);
         }
       })
-      .then(() => getUserData())
+      .then(() => {
+        getUserData();
+      })
       .then(() => navigate("/"))
       .catch((error) => console.log(error));
   }
@@ -196,7 +204,7 @@ export default function Register({ getUserData }) {
   console.log(userInformation);
   return (
     <div className="form-container">
-      <h1>Create an account</h1>
+      <h2>Create an account</h2>
       <TextField
         sx={{ m: 1, width: "440px" }}
         variant="outlined"
@@ -282,19 +290,21 @@ export default function Register({ getUserData }) {
         <OutlinedInput
           onChange={handleConfirmPasswordChange}
           fullWidth
-          type={showPassword ? "text" : "password"}
+          type={showPasswordConfirm ? "text" : "password"}
           endAdornment={
             <InputAdornment position="end">
               <IconButton
                 aria-label={
-                  showPassword ? "hide the password" : "display the password"
+                  showPasswordConfirm
+                    ? "hide the password"
+                    : "display the password"
                 }
-                onClick={handleClickShowPassword}
+                onClick={handleClickShowPasswordConfirm}
                 onMouseDown={handleMouseDownPassword}
                 onMouseUp={handleMouseUpPassword}
                 edge="end"
               >
-                {showPassword ? <VisibilityOff /> : <Visibility />}
+                {showPasswordConfirm ? <VisibilityOff /> : <Visibility />}
               </IconButton>
             </InputAdornment>
           }
@@ -308,9 +318,19 @@ export default function Register({ getUserData }) {
         variant="outlined"
         onClick={register}
         disabled={!isRegisterButtonEnabled}
+        sx={{ m: 1, width: "440px", borderRadius: 10 }}
       >
         Register
       </Button>
+
+      <p>
+        Already have an account?
+        <span>
+          <Link to="/login">
+            <Button>Login</Button>
+          </Link>
+        </span>
+      </p>
     </div>
   );
 }

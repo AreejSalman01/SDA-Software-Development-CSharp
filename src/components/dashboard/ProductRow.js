@@ -34,13 +34,17 @@ function PaperComponent(props) {
   );
 }
 
-export default function ProductRow(props) {
+export default function ProductRow(
+props
+) {
   //   const [openSnackBar, setOpenSnackBar] = useState(false);
   //   const [severity, setSeverity] = useState("");
   const {
+    setBarOpen,
+    setSnackBarMessage,
+    setSseverity,
     row,
     fetchProducts,
-    // setBarOpen, setSnackBarMessage, setSseverity
   } = props;
   const [open, setOpen] = useState(false);
 
@@ -64,19 +68,18 @@ export default function ProductRow(props) {
       })
       .then((rseponse) => {
         if (rseponse.status === 204) {
-          alert("Product deleted successfully");
-          //   setSeverity("success");
-          //   setOpenSnackBar(true);
-          // setSnackBarMessage("Product has been deleted successfully!");
-          // setSseverity("success");
-          // setBarOpen(true);
+          // alert("Product deleted successfully");
+          setBarOpen(true);
+          setSnackBarMessage(`Product Deleted Successfully`);
+          setSseverity("success");
           fetchProducts();
         }
       })
       .catch((error) => {
-        alert("Error delteting the product");
-        // setSnackBarMessage("Error deleteting the product");
-        // setSseverity("error");
+        // alert("Error delteting the product");
+        setBarOpen(true);
+        setSnackBarMessage(`rror delteting the User`);
+        setSseverity("error");
         console.log(error);
       });
   }
@@ -116,11 +119,24 @@ export default function ProductRow(props) {
         <TableCell>{row.stockQuantity}</TableCell>
         <TableCell>
           <Link to={`${row.productId}`}>
-            <Button>Edit</Button>
+            <Button
+              style={{
+                borderRadius: 40,
+                backgroundColor: "#000B58",
+                color: "white",
+              }}
+            >
+              Edit
+            </Button>
           </Link>
         </TableCell>
         <TableCell>
           <Button
+            style={{
+              borderRadius: 40,
+              backgroundColor: "#000B58",
+              color: "white",
+            }}
             onClick={() => {
               handleClickOpen();
             }}

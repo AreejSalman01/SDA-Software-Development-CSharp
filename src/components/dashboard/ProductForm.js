@@ -100,10 +100,10 @@ export default function ({ setBarOpen, setSnackBarMessage, setSseverity }) {
   }
 
   return (
-    <div>
+    <div className="form">
       <p>
         <div className="popup-inner">
-          <h2>Create New Product</h2>
+          <h3>Create New Product</h3>
           <TextField
             variant="outlined"
             name="ProductName"
@@ -231,10 +231,18 @@ export default function ({ setBarOpen, setSnackBarMessage, setSseverity }) {
               })}
             </Select>
           </FormControl>
-
-          <Button onClick={() => handleCreateProduct()}>Add</Button>
-          {/* <button type="submit">Login</button> */}
-          {/* <button onClick={props.toggle}>Close</button> */}
+          <div className="add-btn">
+            <Button
+              style={{
+                borderRadius: 30,
+                backgroundColor: "#000B58",
+                color: "white",
+              }}
+              onClick={() => handleCreateProduct()}
+            >
+              Add
+            </Button>
+          </div>
         </div>
       </p>
     </div>

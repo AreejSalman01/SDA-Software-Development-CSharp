@@ -26,16 +26,31 @@ import Alert from "@mui/material/Alert";
 import EditProductPage from "./pages/EditProductPage";
 import CartPage from "./pages/CartPage";
 import AboutUsPage from "./pages/AboutUsPage";
+import {  createTheme } from "@mui/material";
 
 function App() {
   // const [productResponse, setProductRespons] = useState({
   //   products: [],
   //   totalCount: 0,
   // });
+    const { palette } = createTheme();
+  const { augmentColor } = palette;
+  const createColor = (mainColor) =>
+    augmentColor({ color: { main: mainColor } });
+  const theme = createTheme({
+    palette: {
+      blue: createColor("#000B58"),
+    },
+  });
 
   const getLocalCart = () => {
     const storedCart = localStorage.getItem("cart"); //storedWishList is string
     return storedCart ? JSON.parse(storedCart) : [];
+  };
+
+  const getLocalWishList = () => {
+    const storedWishList = localStorage.getItem("wishlist"); //storedWishList is string
+    return storedWishList ? JSON.parse(storedWishList) : [];
   };
   const [page, setPage] = useState(1);
   const [productList, setProductList] = useState([]);
@@ -47,6 +62,7 @@ function App() {
   const [cartList, setCartList] = useState(getLocalCart());
   // const [allProductsCount, setAllProductsCount] = useState(0);
   const [partialProductCount, setpartialProductCount] = useState(0);
+  const [wishList, setWishList] = useState(getLocalWishList());
 
   const handlePageChange = (event, value) => {
     setPage(value);
@@ -116,12 +132,11 @@ function App() {
     getUserData();
   }, []);
 
-    function LogOutHandler() {
-      localStorage.removeItem("token");
-      setUserProfile(null);
-      // navigate("/");
-    }
-
+  function LogOutHandler() {
+    localStorage.removeItem("token");
+    setUserProfile(null);
+    // navigate("/");
+  }
 
   let isAuthenticate = userProfile ? true : false;
 
@@ -146,12 +161,13 @@ function App() {
           isAuthenticate={isAuthenticate}
           userProfile={userProfile}
           LogOutHandler={LogOutHandler}
+          wishList={wishList}
         />
       ),
       children: [
         {
           path: "/",
-          element: <HomePage />,
+          element: <HomePage theme={theme} />,
         },
         {
           path: "/products",
@@ -169,22 +185,46 @@ function App() {
               setMaxPrice={setMaxPrice}
               cartList={cartList}
               setCartList={setCartList}
+              wishList={wishList}
+              setWishList={setWishList}
+              theme={theme}
+              setBarOpen={setBarOpen}
+              setSnackBarMessage={setSnackBarMessage}
+              setSseverity={setSseverity}
             />
           ),
         },
         {
           path: "/products/:productId",
           element: (
-            <ProductDetailPage cartList={cartList} setCartList={setCartList} />
+            <ProductDetailPage
+              cartList={cartList}
+              setCartList={setCartList}
+              wishList={wishList}
+              setWishList={setWishList}
+              setBarOpen={setBarOpen}
+              setSnackBarMessage={setSnackBarMessage}
+              setSseverity={setSseverity}
+            />
           ),
         },
         {
           path: "/wishList",
-          element: <WishlistPage />,
+          element: (
+            <WishlistPage wishList={wishList} setWishList={setWishList} />
+          ),
         },
         {
           path: "/cart",
-          element: <CartPage cartList={cartList} setCartList={setCartList} />,
+          element: (
+            <CartPage
+              cartList={cartList}
+              setCartList={setCartList}
+              setBarOpen={setBarOpen}
+              setSnackBarMessage={setSnackBarMessage}
+              setSseverity={setSseverity}
+            />
+          ),
         },
         {
           path: "/register",
@@ -227,9 +267,9 @@ function App() {
               userProfile={userProfile}
               element={
                 <DashboardPage
-                // setBarOpen={setBarOpen}
-                // setSnackBarMessage={setSnackBarMessage}
-                // setSseverity={setSseverity}
+                  setBarOpen={setBarOpen}
+                  setSnackBarMessage={setSnackBarMessage}
+                  setSseverity={setSseverity}
                 />
               }
             />

@@ -11,7 +11,7 @@ import Typography from "@mui/material/Typography";
 
 import "./User.css";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function Login({ getUserData }) {
   const [userInformation, setUserInformation] = useState({
@@ -99,7 +99,7 @@ export default function Login({ getUserData }) {
 
   return (
     <div className="form-container">
-      <h1>Welcome Back</h1>
+      <h2>Login</h2>
       <TextField
         id="Email"
         label="Email"
@@ -138,13 +138,21 @@ export default function Login({ getUserData }) {
         variant="outlined"
         onClick={hendleLogin}
         disabled={!isLoginButtonEnabled}
+        sx={{ m: 1, width: "440px", borderRadius: 10 }}
       >
         Login
       </Button>
       <Typography variant="caption" color="error">
         {errorMessage}
       </Typography>
+      <p>
+        Don't have an account?
+        <span>
+          <Link to="/register">
+            <Button>Register Now</Button>
+          </Link>
+        </span>
+      </p>
     </div>
   );
 }
-// when password wrong we display msg

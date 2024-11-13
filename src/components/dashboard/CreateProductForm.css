@@ -14,10 +14,12 @@
     background-color: rgb(255, 255, 255);
     /* position: absolute; */
     /*to be in the center */
-    left: 50%;
+    /* left: 50%;
     top: 50%;
-    top: 50%;
+    top: 50%; */
     /* transform: translate(0, 50%);  */
+    text-align: center;
+    align-items: center;
     margin: auto;
     padding: 20px;
     border-radius: 5px;
@@ -27,6 +29,17 @@
 
 .popup-inner h2 {
     margin-top: 0;
+}
+
+.add-btn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.form{
+    margin-top: 5%
 }
 
 /* .popup-inner label {

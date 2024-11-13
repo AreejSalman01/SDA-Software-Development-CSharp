@@ -16,6 +16,11 @@ export default function PriceRange({ setMinPrice, setMaxPrice }) {
         type="number"
         variant="outlined"
         onChange={onChangeMinPrice}
+        sx={{
+          "& .MuiOutlinedInput-root": {
+            borderRadius: "80px",
+          },
+        }}
       />
 
       <TextField
@@ -24,6 +29,12 @@ export default function PriceRange({ setMinPrice, setMaxPrice }) {
         type="number"
         variant="outlined"
         onChange={onChangeMaxPrice}
+        sx={{
+          "& .MuiOutlinedInput-root": {
+            borderRadius: "80px",
+            marginLeft: 1
+          },
+        }}
       />
     </div>
   );

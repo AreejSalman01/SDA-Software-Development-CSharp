@@ -6,6 +6,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
+import { styled } from "@mui/material/styles";
 import {
   Button,
   CircularProgress,
@@ -20,23 +21,20 @@ import Row from "./ProductRow";
 import { Link } from "react-router-dom";
 
 export default function ProductsDashboard(
-  // setBarOpen,
-  // setSnackBarMessage,
-  // setSseverity
+{  setBarOpen,
+  setSnackBarMessage,
+  setSseverity}
 ) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [search, setSearch] = useState("");
   const [rows, setRows] = useState(null);
-  //**********/for snackbar
 
-  //Create product form
-  // const [seen, setSeen] = useState(false);
-
-  // function togglePop() {
-  //   setSeen(!seen);
-  // }
-
+const CustomTextField = styled(TextField)({
+  "& .MuiOutlinedInput-root": {
+    borderRadius: "8px",
+  },
+});
   function onChangeHandler(event) {
     setSearch(event.target.value);
   }
@@ -84,9 +82,13 @@ export default function ProductsDashboard(
         <TextField
           id="standard-basic"
           placeholder="Search Products"
-          // variant="outlined"
           onChange={onChangeHandler}
           size="Normal"
+          sx={{
+            "& .MuiOutlinedInput-root": {
+              borderRadius: "80px",
+            },
+          }}
           slotProps={{
             input: {
               startAdornment: (
@@ -96,16 +98,21 @@ export default function ProductsDashboard(
               ),
             },
           }}
-        />
-      </div>
-      <Link to="/create-product">
-        <Button
-        // onClick={togglePop}
-        //  onClick={createHandler}
-        >
-          Create New Product
-        </Button>
-      </Link>
+        /></div>
+        <Link to="/create-product" style={{marginLeft: '78%'}}>
+          <Button
+            // onClick={togglePop}
+            //  onClick={createHandler}
+            style={{
+              borderRadius: 30,
+              backgroundColor: "#000B58",
+              color: "white",
+            }}
+          >
+            Create New Product
+          </Button>
+        </Link>
+
       {/* {seen ? (
         <CreateProductForm
           toggle={togglePop}
@@ -119,7 +126,7 @@ export default function ProductsDashboard(
         <Table aria-label="collapsible table">
           <TableHead>
             <TableRow>
-              <TableCell ></TableCell>
+              <TableCell></TableCell>
               <TableCell>Image</TableCell>
               <TableCell>Name</TableCell>
               <TableCell>Brand</TableCell>
@@ -135,9 +142,9 @@ export default function ProductsDashboard(
                 key={row.productId}
                 row={row}
                 fetchProducts={fetchProducts}
-                // setBarOpen={setBarOpen}
-                // setSnackBarMessage={setSnackBarMessage}
-                // setSseverity={setSseverity}
+                setBarOpen={setBarOpen}
+                setSnackBarMessage={setSnackBarMessage}
+                setSseverity={setSseverity}
               />
             ))}
           </TableBody>

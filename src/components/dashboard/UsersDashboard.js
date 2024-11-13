@@ -26,7 +26,11 @@ import SearchIcon from "@mui/icons-material/Search";
 import Row from "./UserRow";
 
 import { Link } from "react-router-dom";
-export default function UsersDashboard() {
+export default function UsersDashboard({
+  setBarOpen,
+  setSnackBarMessage,
+  setSseverity,
+}) {
   const [rows, setRows] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -41,23 +45,20 @@ export default function UsersDashboard() {
       .delete(deleteUserUrl, {
         headers: {
           Authorization: `Bearer ${token}`,
-        }, //not sure if need authorization
+        },
       })
       .then((rseponse) => {
         if (rseponse.status === 204) {
-          alert("User deleted successfully");
-          //   setSeverity("success");
-          //   setOpenSnackBar(true);
-          // setSnackBarMessage("Product has been deleted successfully!");
-          // setSseverity("success");
-          // setBarOpen(true);
+          setBarOpen(true);
+          setSnackBarMessage(`User Deleted Successfully`);
+          setSseverity("success");
           fetchUsers();
         }
       })
       .catch((error) => {
-        alert("Error delteting the User");
-        // setSnackBarMessage("Error deleteting the product");
-        // setSseverity("error");
+        setBarOpen(true);
+        setSnackBarMessage(`rror delteting the User`);
+        setSseverity("error");
         console.log(error);
       });
   }
@@ -111,6 +112,11 @@ export default function UsersDashboard() {
           // variant="outlined"
           onChange={onChangeHandler}
           size="Normal"
+          sx={{
+            "& .MuiOutlinedInput-root": {
+              borderRadius: "80px",
+            },
+          }}
           slotProps={{
             input: {
               startAdornment: (
@@ -147,11 +153,19 @@ export default function UsersDashboard() {
                   <TableCell>{row.lastName}</TableCell>
                   <TableCell>{row.email}</TableCell>
                   <TableCell>{row.address}</TableCell>
-                  <TableCell>
+                  {/* <TableCell>
                     <Button>View Orders</Button>
-                  </TableCell>
+                  </TableCell> */}
                   <TableCell>
-                    <Button variant="outlined" onClick={()=>deleteUser(row.userId)}>
+                    <Button
+                      style={{
+                        borderRadius: 40,
+                        backgroundColor: "#000B58",
+                        color: "white",
+                      }}
+                      variant="containes"
+                      onClick={() => deleteUser(row.userId)}
+                    >
                       Delete
                     </Button>
                   </TableCell>

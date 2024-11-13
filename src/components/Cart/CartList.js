@@ -8,7 +8,13 @@ import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import "./Cart.css";
 import emptyBox from "../../Images/EmptyBox.png";
 
-export default function CartList({ cartList, setCartList }) {
+export default function CartList({
+  cartList,
+  setCartList,
+  setBarOpen,
+  setSnackBarMessage,
+  setSseverity,
+}) {
   const navigate = useNavigate();
 
   if (cartList.length === 0)
@@ -17,7 +23,12 @@ export default function CartList({ cartList, setCartList }) {
         <h1>No Items Found!</h1>
         <img src={emptyBox} style={{ height: 200, width: 200 }} />
         <Link to="/products">
-          <Button variant="contained">SHOP NOW</Button>
+          <Button
+            variant="contained"
+            style={{ borderRadius: 20, backgroundColor: "#000B58" }}
+          >
+            SHOP NOW
+          </Button>
         </Link>
       </div>
     );
@@ -43,7 +54,9 @@ export default function CartList({ cartList, setCartList }) {
       })
       .then((respone) => {
         if (respone.status === 200) {
-          alert("Order added");
+          setBarOpen(true);
+          setSnackBarMessage(`Your Order Created Successfully`);
+          setSseverity("success");
           navigate("/");
           setCartList([]);
           localStorage.removeItem("cart");
@@ -52,6 +65,10 @@ export default function CartList({ cartList, setCartList }) {
       .catch(
         (error) => {
           if (error.status === 401) navigate("/login");
+
+           setBarOpen(true);
+           setSnackBarMessage(`Error Creating the Order`);
+           setSseverity("error");
         }
         //console.log(error)
       );
@@ -82,7 +99,13 @@ export default function CartList({ cartList, setCartList }) {
       <div className="checkout">
         <p>Total Amount: {totalPrice}&nbsp;(SAR)</p>
 
-        <Button onClick={checkout} variant="contained">Checkout</Button>
+        <Button
+          style={{ borderRadius: 20, backgroundColor: "#000B58" }}
+          onClick={checkout}
+          variant="contained"
+        >
+          Checkout
+        </Button>
       </div>
     </div>
   );

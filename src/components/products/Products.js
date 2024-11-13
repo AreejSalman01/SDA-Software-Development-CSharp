@@ -16,6 +16,12 @@ export default function Products({
   limit,
   cartList,
   setCartList,
+  wishList,
+  setWishList,
+  theme,
+  setBarOpen,
+  setSnackBarMessage,
+  setSseverity,
 }) {
   if (loading) {
     return (
@@ -47,6 +53,12 @@ export default function Products({
               product={p}
               cartList={cartList}
               setCartList={setCartList}
+              wishList={wishList}
+              setWishList={setWishList}
+              theme={theme}
+              setBarOpen={setBarOpen}
+              setSnackBarMessage={setSnackBarMessage}
+              setSseverity={setSseverity}
             />
           );
         })}

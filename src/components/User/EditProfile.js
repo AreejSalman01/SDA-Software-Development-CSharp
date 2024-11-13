@@ -169,7 +169,7 @@ export default function EditPrfile({ userProfile, setUserProfile }) {
       </FormControl>
 
       <Button
-        sx={{ m: 1, width: "440px" }}
+        sx={{ borderRadius: 20, m: 1, width: "440px" }}
         disabled={!isSaveButtonEnabled}
         variant="outlined"
         onClick={updateUserData}

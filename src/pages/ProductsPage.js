@@ -3,7 +3,7 @@ import React from "react";
 import Products from "../components/products/Products";
 import SearchBar from "../components/searchBar/SearchBar";
 import PriceRange from "../components/products/PriceRange";
-import "./ProductsPage.css"
+import "./ProductsPage.css";
 export default function ProductPage({
   loading,
   error,
@@ -17,6 +17,12 @@ export default function ProductPage({
   setMaxPrice,
   cartList,
   setCartList,
+  wishList,
+  setWishList,
+  theme,
+  setBarOpen,
+  setSnackBarMessage,
+  setSseverity,
 }) {
   return (
     <div>
@@ -34,6 +40,12 @@ export default function ProductPage({
         limit={limit}
         cartList={cartList}
         setCartList={setCartList}
+        wishList={wishList}
+        setWishList={setWishList}
+        theme={theme}
+        setBarOpen={setBarOpen}
+        setSnackBarMessage={setSnackBarMessage}
+        setSseverity={setSseverity}
       />
     </div>
   );
