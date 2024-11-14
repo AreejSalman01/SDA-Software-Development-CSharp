@@ -26,14 +26,14 @@ import Alert from "@mui/material/Alert";
 import EditProductPage from "./pages/EditProductPage";
 import CartPage from "./pages/CartPage";
 import AboutUsPage from "./pages/AboutUsPage";
-import {  createTheme } from "@mui/material";
+import { createTheme } from "@mui/material";
 
 function App() {
   // const [productResponse, setProductRespons] = useState({
   //   products: [],
   //   totalCount: 0,
   // });
-    const { palette } = createTheme();
+  const { palette } = createTheme();
   const { augmentColor } = palette;
   const createColor = (mainColor) =>
     augmentColor({ color: { main: mainColor } });
@@ -63,7 +63,7 @@ function App() {
   // const [allProductsCount, setAllProductsCount] = useState(0);
   const [partialProductCount, setpartialProductCount] = useState(0);
   const [wishList, setWishList] = useState(getLocalWishList());
-
+const [recommendedProducts, setRecommendedProducts] = useState([]);
   const handlePageChange = (event, value) => {
     setPage(value);
   };
@@ -92,6 +92,12 @@ function App() {
         setLoading(false);
         // console.log(response.data.products.length);
         console.log(response);
+        setRecommendedProducts([
+          response.data.products.at(0),
+          response.data.products.at(3),
+          response.data.products.at(9),
+          response.data.products.at(2),
+        ]);
       }) //successfull fetch
       .catch((error) => {
         setError(error);
@@ -153,6 +159,7 @@ function App() {
     setBarOpen(false);
   };
 
+  // console.log(recommendedProducts);
   const router = createBrowserRouter([
     {
       path: "/",
@@ -167,7 +174,22 @@ function App() {
       children: [
         {
           path: "/",
-          element: <HomePage theme={theme} />,
+          element: (
+            <HomePage
+              product={recommendedProducts}
+              theme={theme}
+              cartList={cartList}
+              setCartList={setCartList}
+              wishList={wishList}
+              setWishList={setWishList}
+              setBarOpen={setBarOpen}
+              setSnackBarMessage={setSnackBarMessage}
+              setSseverity={setSseverity}
+              loading={loading}
+              error={error}
+              userProfile={userProfile}
+            />
+          ),
         },
         {
           path: "/products",

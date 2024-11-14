@@ -45,16 +45,21 @@ export default function NavBar({ isAuthenticate, userProfile, LogOutHandler }) {
           </div>
 
           <div style={{ display: "flex" }}>
-            <div className="option">
-              <Nav.Link
-                style={{ color: "black" }}
-                onMouseOver={(e) => (e.target.style.color = "white")}
-                onMouseOut={(e) => (e.target.style.color = "black")}
-                href="/products"
-              >
-                Products
-              </Nav.Link>
-            </div>
+            {userProfile && userProfile.role === "Admin" ? (
+              ""
+            ) : (
+              <div className="option">
+                <Nav.Link
+                  style={{ color: "black" }}
+                  onMouseOver={(e) => (e.target.style.color = "white")}
+                  onMouseOut={(e) => (e.target.style.color = "black")}
+                  href="/products"
+                >
+                  Products
+                </Nav.Link>
+              </div>
+            )}
+
             {userProfile && userProfile.role === "Admin" ? (
               ""
             ) : (

@@ -44,6 +44,11 @@ export default function EditPrfile({ userProfile, setUserProfile }) {
     }
   }
 
+  function handleLastNameChage(event) {
+    setNewUserData({ ...newUserData, lastName: event.target.value });
+    setCurrentUserData({ ...currentUserData, lastName: event.target.value });
+  }
+
   function handleChange(event) {
     const id = event.target.id;
     // console.log(userProfile.id);
@@ -134,7 +139,7 @@ export default function EditPrfile({ userProfile, setUserProfile }) {
         id="lastName"
         label="Last Name"
         defaultValue={userProfile.lastName} // first name from database
-        onChange={handleChange}
+        onChange={handleLastNameChage}
       />
 
       <TextField

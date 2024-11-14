@@ -59,6 +59,7 @@ export default function Products({
               setBarOpen={setBarOpen}
               setSnackBarMessage={setSnackBarMessage}
               setSseverity={setSseverity}
+              fromHome={false}
             />
           );
         })}

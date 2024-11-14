@@ -1,6 +1,5 @@
 import React from "react";
 
-import "./Hero.css";
 import ImageSlider from "./ImageSlider.js"
 import huawei from "../../Images/pura70-ultra.jpg"
 import  apple  from "../../Images/camera_control.jpg"
@@ -22,7 +21,7 @@ export default function Hero() {
     },
   ];
   const containerStyles = {
-    width: "100%",
+    width: "99%",
     height: "600px",
     margin: "0 auto",
   };

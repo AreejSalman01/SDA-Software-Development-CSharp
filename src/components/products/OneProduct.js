@@ -17,6 +17,7 @@ export default function OneProduct({
   setBarOpen,
   setSnackBarMessage,
   setSseverity,
+  fromHome,
 }) {
   const [isFavorited, setIsFavorited] = useState(
     wishList.some((item) => item.productId === product.productId)
@@ -59,7 +60,11 @@ export default function OneProduct({
   return (
     <div className="card">
       <div className="wrapper">
-        <Link to={`${product.productId}`}>
+        <Link
+          to={
+            fromHome ? `/products/${product.productId}` : `${product.productId}`
+          }
+        >
           <div
             className="card-img"
             // style={{ backgroundImage: `url(${product.imageUrl})` }}
@@ -91,7 +96,11 @@ export default function OneProduct({
               <Button
                 onClick={() => addToCart(product)}
                 color="blue"
-                style={{ borderRadius: 20, backgroundColor: "#000B58" , border: 0}}
+                style={{
+                  borderRadius: 20,
+                  backgroundColor: "#000B58",
+                  border: 0,
+                }}
               >
                 Add to Cart
               </Button>

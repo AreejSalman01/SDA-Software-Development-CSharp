@@ -173,6 +173,7 @@ export default function ({ setBarOpen, setSnackBarMessage, setSseverity }) {
               value={productInfo.operatingSystem}
               label="perating System"
               onChange={onChangeHandle}
+              style={{ textAlign: "left" }}
             >
               <MenuItem value="Android">Android</MenuItem>
               <MenuItem value="iOS">iOS</MenuItem>
@@ -190,6 +191,7 @@ export default function ({ setBarOpen, setSnackBarMessage, setSseverity }) {
               value={productInfo.storageCapacity}
               label="Storage Capacity"
               onChange={onChangeHandle}
+              style={{ textAlign: "left" }}
             >
               <MenuItem value="32 GB">32 GB</MenuItem>
               <MenuItem value="64 GB">64 GB</MenuItem>
@@ -207,6 +209,7 @@ export default function ({ setBarOpen, setSnackBarMessage, setSseverity }) {
               value={productInfo.network}
               label="Network"
               onChange={onChangeHandle}
+              style={{ textAlign: "left" }}
             >
               <MenuItem value={"3G"}>3G</MenuItem>
               <MenuItem value={"4G (LTE)"}>4G&nbsp;(LTE)</MenuItem>
@@ -221,6 +224,7 @@ export default function ({ setBarOpen, setSnackBarMessage, setSseverity }) {
               value={productInfo.BrandId}
               label="Brand"
               onChange={onChangeHandle}
+              style={{ textAlign: "left"}}
             >
               {brandsList.map((brand) => {
                 return (

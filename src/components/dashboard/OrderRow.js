@@ -11,22 +11,7 @@ import Typography from "@mui/material/Typography";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import { Button, CircularProgress } from "@mui/material";
-import axios, { Axios } from "axios";
-import Popper from "@mui/material/Popper";
-import Dialog from "@mui/material/Dialog";
-import DialogActions from "@mui/material/DialogActions";
-import DialogContent from "@mui/material/DialogContent";
-import DialogContentText from "@mui/material/DialogContentText";
-import DialogTitle from "@mui/material/DialogTitle";
-import Paper from "@mui/material/Paper";
-import Draggable from "react-draggable";
-import ProductForm from "./ProductForm";
-import { Link } from "react-router-dom";
-import MenuItem from "@mui/material/MenuItem";
-import FormControl from "@mui/material/FormControl";
-import Select from "@mui/material/Select";
-import InputLabel from "@mui/material/InputLabel";
-import { ClickAwayListener } from "@mui/base/ClickAwayListener";
+import axios from "axios";
 
 export default function OrdersRow({ row }) {
   const [open, setOpen] = useState(false);
@@ -42,7 +27,7 @@ export default function OrdersRow({ row }) {
       .get(getUserUrl)
       .then((response) => {
         setLoading(false);
-        setCustomerName(response.data.firstName + response.data.lastName);
+        setCustomerName(response.data.firstName + " " + response.data.lastName);
         setCustomerEmail(response.data.email);
         // console.log(response.data.products);
         console.log(response);
@@ -126,11 +111,6 @@ export default function OrdersRow({ row }) {
         <TableCell>{row.totalAmount}</TableCell>
         <TableCell>{row.status}</TableCell>
         <TableCell>
-
-
-
-
-          
           {/* <Button aria-describedby={id} onClick={handleClickOpen}> */}
           {/* ; DeleteProduct(row.productId); */}
           {/* Update Status */}

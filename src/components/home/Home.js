@@ -1,4 +1,3 @@
-
 import Hero from "../Hero/Hero";
 import "./Home.css";
 import Apple from "../../Images/apple.png";
@@ -6,8 +5,22 @@ import Huawei from "../../Images/huawei.png";
 import Samsung from "../../Images/samsung.png";
 import { Button, createTheme, ThemeProvider } from "@mui/material";
 import { Link } from "react-router-dom";
+import Reccomended from "./Reccomended";
 
-export default function Home({theme}) {
+export default function Home({
+  theme,
+  cartList,
+  setCartList,
+  wishList,
+  setWishList,
+  setBarOpen,
+  setSnackBarMessage,
+  setSseverity,
+  product,
+  error,
+  loading,
+  userProfile
+}) {
   return (
     <div>
       <Hero />
@@ -25,7 +38,23 @@ export default function Home({theme}) {
           <Button>
             <img src={Samsung} />
           </Button> */}
-        <div className="brands">
+          {userProfile && userProfile.role === "Admin" ? (
+              ""
+            ) :(
+        <div className="brands" >
+          <Reccomended
+            product={product}
+            cartList={cartList}
+            setCartList={setCartList}
+            wishList={wishList}
+            setWishList={setWishList}
+            theme={theme}
+            setBarOpen={setBarOpen}
+            setSnackBarMessage={setSnackBarMessage}
+            setSseverity={setSseverity}
+            error={error}
+            loading={loading}
+          />
 
           <ThemeProvider theme={theme}>
             <Link to="/products" style={{ marginTop: 11 }}>
@@ -38,7 +67,7 @@ export default function Home({theme}) {
               </Button>
             </Link>
           </ThemeProvider>
-        </div>
+        </div>)}
       </div>
     </div>
   );

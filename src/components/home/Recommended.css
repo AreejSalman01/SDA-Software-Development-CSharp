@@ -1,0 +1,12 @@
+.recommended-container {
+    text-align: center;
+    margin: 5px;
+}
+
+.recommended {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 5px;
+}
