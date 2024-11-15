@@ -78,7 +78,7 @@ props
       .catch((error) => {
         // alert("Error delteting the product");
         setBarOpen(true);
-        setSnackBarMessage(`rror delteting the User`);
+        setSnackBarMessage(`error delteting the Product`);
         setSseverity("error");
         console.log(error);
       });
