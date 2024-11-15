@@ -1,6 +1,6 @@
 import React from "react";
 
-import Dashboard from "../components/Dashboard/Dashboard.js";
+import Dashboard from "../components/dashboard/Dashboard";
 export default function DashboardPage({
   setBarOpen,
   setSnackBarMessage,
