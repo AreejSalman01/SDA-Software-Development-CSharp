@@ -38,7 +38,7 @@ const CustomTextField = styled(TextField)({
   function onChangeHandler(event) {
     setSearch(event.target.value);
   }
-  const url = `http://localhost:5053/api/v1/products?search=${search}&limit=200`;
+  const url = `https://sharpers-project.onrender.com/api/v1/products?search=${search}&limit=200`;
 
   function fetchProducts() {
     axios

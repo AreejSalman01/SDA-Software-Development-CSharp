@@ -24,7 +24,7 @@ export default function OrdersDashboard() {
   const [error, setError] = useState(null);
   const [dateTimeStrin, setDateTimeString]=useState("");
 
-  const OrdersUrl = `http://localhost:5053/api/v1/orders`;
+  const OrdersUrl = `https://sharpers-project.onrender.com/api/v1/orders`;
 
   function GetOrders() {
     axios

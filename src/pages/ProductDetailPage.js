@@ -18,7 +18,8 @@ export default function ProductDetailPage({
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const productUrl = "http://localhost:5053/api/v1/products/" + productId;
+  const productUrl =
+    "https://sharpers-project.onrender.com/api/v1/products/" + productId;
   useEffect(() => {
     function fetchData() {
       axios

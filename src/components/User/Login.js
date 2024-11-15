@@ -18,7 +18,7 @@ export default function Login({ getUserData }) {
     Email: null,
     Password: null,
   });
-  const loginUrl = "http://localhost:5053/api/v1/users/signIn";
+  const loginUrl = "https://sharpers-project.onrender.com/api/v1/users/signIn";
   const [emailError, setEmailError] = useState("");
   const [isEmailError, setIsEmailError] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");

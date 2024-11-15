@@ -44,7 +44,7 @@ export default function ({ product }) {
   const [brandsList, setBrandsList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const url = "http://localhost:5053/api/v1/brands";
+  const url = "https://sharpers-project.onrender.com/api/v1/brands";
 
   function fetchBrands() {
     axios
@@ -66,7 +66,7 @@ export default function ({ product }) {
   }, []);
 
   function editHandler() {
-    const updateUrl = `http://localhost:5053/api/v1/products/${product.productId}`;
+    const updateUrl = `https://sharpers-project.onrender.com/api/v1/products/${product.productId}`;
     const token = localStorage.getItem("token");
 
     axios

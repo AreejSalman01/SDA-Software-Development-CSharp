@@ -8,6 +8,7 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import FavoriteTwoToneIcon from "@mui/icons-material/FavoriteTwoTone";
 import { IconButton } from "@mui/material";
+import Divider from "@mui/material/Divider";
 
 import "./ProductDetail.css";
 import { Button } from "@mui/material";
@@ -94,12 +95,19 @@ export default function ProductDetail({
         </div>
       </div>
       <div>
-        <TableContainer component={Paper}>
+        <TableContainer
+          sx={{
+            marginTop: "5%",
+            backgroundColor: "#f9fafc",
+            borderTop: "1px #d1d7de solid",
+          }}
+          component={Paper}
+        >
           <Table
-            sx={{ maxWidth: 466, marginLeft: "10%", marginTop: "5%" }}
+            sx={{ maxWidth: 466, marginLeft: "10%", marginTop: "2%" }}
             aria-label="simple table"
           >
-            <h1 style={{ width: "200%" }}>Product Information</h1>
+            <h1 style={{ marginLeft: "6px" }}>Product Information</h1>
             <TableBody>
               <TableRow
                 sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
@@ -138,7 +146,6 @@ export default function ProductDetail({
             </TableBody>
           </Table>
         </TableContainer>
-
         {/* <p>{product.color}</p>
         <p>{product.network}</p>
         <p>{product.operatingSystem}</p>

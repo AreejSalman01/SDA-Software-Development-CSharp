@@ -35,8 +35,8 @@ export default function Register({ getUserData }) {
   const [isRegisterButtonEnabled, setIsRegisterButtonEnabled] = useState(false);
   const navigate = useNavigate();
 
-  const registerUrl = "http://localhost:5053/api/v1/users";
-  const loginUrl = "http://localhost:5053/api/v1/users/signIn";
+  const registerUrl = "https://sharpers-project.onrender.com/api/v1/users";
+  const loginUrl = "https://sharpers-project.onrender.com/api/v1/users/signIn";
 
   const [showPassword, setShowPassword] = React.useState(false);
   const [showPasswordConfirm, setShowPasswordConfirm] = React.useState(false);

@@ -42,7 +42,8 @@ export default function ({ setBarOpen, setSnackBarMessage, setSseverity }) {
 
   function handleCreateProduct() {
     // e.preventDefault();
-    const createProductUrl = "http://localhost:5053/api/v1/products";
+    const createProductUrl =
+      "https://sharpers-project.onrender.com/api/v1/products";
     axios
       .post(createProductUrl, productInfo, {
         headers: {

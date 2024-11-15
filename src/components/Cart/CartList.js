@@ -44,7 +44,7 @@ export default function CartList({
 
   function checkout() {
     const order = { totalAmount: totalPrice, OrderItems: OrderItems };
-    const orderUrl = "http://localhost:5053/api/v1/orders";
+    const orderUrl = "https://sharpers-project.onrender.com/api/v1/orders";
     const token = localStorage.getItem("token");
     axios
       .post(orderUrl, order, {

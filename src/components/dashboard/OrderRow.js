@@ -20,7 +20,7 @@ export default function OrdersRow({ row }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const getUserUrl = `http://localhost:5053/api/v1/users/${row.userId}`;
+  const getUserUrl = `https://sharpers-project.onrender.com/api/v1/users/${row.userId}`;
 
   function getUserInfo() {
     axios

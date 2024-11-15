@@ -74,7 +74,7 @@ const [recommendedProducts, setRecommendedProducts] = useState([]);
   // console.log(productsUrl);
 
   function getUrl(searchTerm, minPrice) {
-    let productsUrl = `http://localhost:5053/api/v1/products?&offset=${offset}&limit=${limit}&MaxPrice=${maxPrice}`;
+    let productsUrl = `https://sharpers-project.onrender.com/api/v1/products?&offset=${offset}&limit=${limit}&MaxPrice=${maxPrice}`;
 
     if (searchTerm) productsUrl += `&search=${searchTerm}`;
 
@@ -109,7 +109,8 @@ const [recommendedProducts, setRecommendedProducts] = useState([]);
     fetchProducts();
   }, [offset, searchTerm, minPrice, maxPrice]); //in dependency array we add something that change
 
-  const getUserDataUrl = "http://localhost:5053/api/v1/users/auth";
+  const getUserDataUrl =
+    "https://sharpers-project.onrender.com/api/v1/users/auth";
   const [userProfile, setUserProfile] = useState(null);
   const [userDataLoading, setUserDataLoading] = useState(true);
 

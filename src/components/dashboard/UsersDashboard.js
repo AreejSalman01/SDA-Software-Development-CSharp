@@ -38,7 +38,7 @@ export default function UsersDashboard({
 
   function deleteUser(id) {
     console.log(id);
-    const deleteUserUrl = `http://localhost:5053/api/v1/users/${id}`;
+    const deleteUserUrl = `https://sharpers-project.onrender.com/api/v1/users/${id}`;
     const token = localStorage.getItem("token");
 
     axios
@@ -63,7 +63,7 @@ export default function UsersDashboard({
       });
   }
 
-  const usersUrl = `http://localhost:5053/api/v1/users?search=${search}`;
+  const usersUrl = `https://sharpers-project.onrender.com/api/v1/users?search=${search}`;
 
   function fetchUsers() {
     axios

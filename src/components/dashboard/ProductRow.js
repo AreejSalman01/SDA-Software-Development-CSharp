@@ -57,7 +57,7 @@ props
   //   };
 
   function DeleteProduct(id) {
-    const deleteUrl = `http://localhost:5053/api/v1/products/${id}`;
+    const deleteUrl = `https://sharpers-project.onrender.com/api/v1/products/${id}`;
     const token = localStorage.getItem("token");
 
     axios

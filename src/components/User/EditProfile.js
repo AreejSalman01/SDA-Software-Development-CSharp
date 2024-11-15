@@ -92,7 +92,7 @@ export default function EditPrfile({ userProfile, setUserProfile }) {
   console.log(newUserData);
   // console.log(address);
 
-  const updateUrl = `http://localhost:5053/api/v1/users/${userProfile.userId}`;
+  const updateUrl = `https://sharpers-project.onrender.com/api/v1/users/${userProfile.userId}`;
   function updateUserData() {
     const token = localStorage.getItem("token");
 
