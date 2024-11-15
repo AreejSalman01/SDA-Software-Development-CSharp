@@ -1,5 +1,5 @@
 import React from "react";
-import ProductForm from "../components/Dashboard/ProductForm";
+import ProductForm from "../components/dashboard/ProductForm";
 
 export default function CreateProductPage({setBarOpen,
                   setSnackBarMessage,
