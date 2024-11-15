@@ -63,7 +63,7 @@ function App() {
   // const [allProductsCount, setAllProductsCount] = useState(0);
   const [partialProductCount, setpartialProductCount] = useState(0);
   const [wishList, setWishList] = useState(getLocalWishList());
-const [recommendedProducts, setRecommendedProducts] = useState([]);
+  const [recommendedProducts, setRecommendedProducts] = useState([]);
   const handlePageChange = (event, value) => {
     setPage(value);
   };
@@ -95,7 +95,7 @@ const [recommendedProducts, setRecommendedProducts] = useState([]);
         setRecommendedProducts([
           response.data.products.at(0),
           response.data.products.at(3),
-          response.data.products.at(9),
+          response.data.products.at(1),
           response.data.products.at(2),
         ]);
       }) //successfull fetch
