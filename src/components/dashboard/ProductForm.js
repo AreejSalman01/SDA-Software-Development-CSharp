@@ -67,7 +67,7 @@ export default function ({ setBarOpen, setSnackBarMessage, setSseverity }) {
   }
 
   const [brandsList, setBrandsList] = useState([]);
-  const url = "http://localhost:5053/api/v1/brands";
+  const url = "https://sharpers-project.onrender.com/api/v1/brands";
 
   function fetchBrands() {
     axios
