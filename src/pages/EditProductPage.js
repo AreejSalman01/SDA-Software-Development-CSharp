@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 import CircularProgress from "@mui/material/CircularProgress";
-import EditProductForm from "../components/Dashboard/EditProductForm";
+import EditProductForm from "../components/dashboard/EditProductForm";
 export default function EditProductPage() {
   const { productId } = useParams();
   const [product, setProduct] = useState(null);
